@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   about,
   awards,
@@ -24,7 +24,113 @@ function usePageTitle(title) {
   }, [title])
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+function useReveal(dependency) {
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const show = (node) => node.classList.add('visible')
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(show)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            show(entry.target)
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    )
+    const watch = (root) => {
+      if (root.nodeType !== 1) return
+      if (root.classList?.contains('reveal') && !root.classList.contains('visible')) observer.observe(root)
+      root.querySelectorAll?.('.reveal:not(.visible)').forEach((node) => observer.observe(node))
+    }
+    watch(document.body)
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach(watch)
+      }
+    })
+    mutations.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      observer.disconnect()
+      mutations.disconnect()
+    }
+  }, [dependency])
+}
+
+function Starfield() {
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    const context = canvas.getContext('2d')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    let stars = []
+    let width = 0
+    let height = 0
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      width = window.innerWidth
+      height = window.innerHeight
+      canvas.width = Math.floor(width * ratio)
+      canvas.height = Math.floor(height * ratio)
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      stars = Array.from({ length: Math.round((width * height) / 12000) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.15 + 0.15,
+        a: Math.random() * 0.55 + 0.25,
+        v: Math.random() * 0.08 + 0.015,
+      }))
+    }
+
+    function draw() {
+      context.clearRect(0, 0, width, height)
+      for (const star of stars) {
+        context.fillStyle = `rgba(255,255,255,${star.a})`
+        context.beginPath()
+        context.arc(star.x, star.y, star.r, 0, Math.PI * 2)
+        context.fill()
+        if (!reduceMotion) {
+          star.y += star.v
+          if (star.y > height) {
+            star.y = 0
+            star.x = Math.random() * width
+          }
+        }
+      }
+      frame = window.requestAnimationFrame(draw)
+    }
+
+    resize()
+    draw()
+    window.addEventListener('resize', resize)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', resize)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="starfield" aria-hidden="true" />
+}
+
 function Layout({ children }) {
+  const location = useLocation()
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme')
     if (saved === 'light' || saved === 'dark') return saved
@@ -32,19 +138,27 @@ function Layout({ children }) {
   })
   const [menuOpen, setMenuOpen] = useState(false)
 
+  useReveal(location.pathname)
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+
   return (
     <div className="page">
+      <Starfield />
+      <ScrollToTop />
       <a className="skip" href="#main">
         Skip to content
       </a>
       <header className="site-header">
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          {site.name}
+          Daniyal <span>Siddiquie</span>
         </Link>
         <button
           className="menu-button"
@@ -76,7 +190,7 @@ function Layout({ children }) {
             type="button"
             onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
           >
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            {theme === 'dark' ? 'Light' : 'Dark'}
           </button>
         </nav>
       </header>
@@ -143,7 +257,7 @@ function ZoomImage({ image }) {
 
 function ProjectCard({ project }) {
   return (
-    <article className="card">
+    <article className="card reveal">
       <Link to={`/projects/${project.slug}`}>
         {project.cardImage ? (
           <img src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
@@ -158,35 +272,55 @@ function ProjectCard({ project }) {
   )
 }
 
+function AboutFacts() {
+  return (
+    <div className="fact-stack">
+      {about.facts.map((fact) => (
+        <div className="fact reveal" key={fact.label}>
+          <p className="fact-value">{fact.value}</p>
+          <p className="fact-label">{fact.label}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function HomePage() {
   usePageTitle(`${site.name} | Mechanical Engineering`)
   const featured = site.featured.map((slug) => projects.find((project) => project.slug === slug))
 
   return (
     <>
-      <section className="hero">
-        <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
-        <div>
-          <p className="eyebrow">About</p>
-          <h1>{site.name}</h1>
-          <p className="lede">{site.headline}</p>
-          {about.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <div className="actions">
-            <Link className="button" to="/projects">
-              Projects
-            </Link>
-            <Link className="button secondary" to="/contact">
-              Contact
-            </Link>
-          </div>
+      <section className="hero reveal">
+        <p className="eyebrow">Mechanical engineering</p>
+        <h1>{site.name}</h1>
+        <p className="lede">{site.headline}</p>
+        <div className="actions">
+          <Link className="button" to="/projects">
+            Projects
+          </Link>
+          <Link className="button secondary" to="/contact">
+            Contact
+          </Link>
         </div>
       </section>
-      <section>
-        <div className="section-heading">
+      <section className="about-section">
+        <h2 className="section-title reveal">About me</h2>
+        <div className="about-grid">
+          <div className="glass about-panel reveal">
+            <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
+            <p className="degree-line">{site.headline}</p>
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <AboutFacts />
+        </div>
+      </section>
+      <section className="projects-section">
+        <div className="section-heading reveal">
           <h2>Featured projects</h2>
-          <Link to="/projects/scotch-yoke">Scotch Yoke Mechanism</Link>
+          <Link to="/projects">All projects</Link>
         </div>
         <div className="card-grid">
           {featured.map((project) => (
@@ -208,8 +342,8 @@ function ProjectsPage() {
 
   return (
     <>
-      <h1>Projects</h1>
-      <div className="filters" role="group" aria-label="Project filters">
+      <h1 className="page-title reveal">Projects</h1>
+      <div className="filters reveal" role="group" aria-label="Project filters">
         {filters.map((item) => (
           <button
             key={item.id}
@@ -239,7 +373,7 @@ function ProjectPage() {
   if (!project) {
     return (
       <>
-        <h1>Project not found</h1>
+        <h1 className="page-title">Project not found</h1>
         <p>
           <Link to="/projects">Back to projects</Link>
         </p>
@@ -248,9 +382,9 @@ function ProjectPage() {
   }
 
   return (
-    <article className="project">
+    <article className="project reveal">
       <p className="eyebrow">{project.meta}</p>
-      <h1>{project.title}</h1>
+      <h1 className="page-title">{project.title}</h1>
       {project.notice ? <p className="notice">{project.notice}</p> : null}
       <p className="lede">{project.summary}</p>
       {project.problem ? (
@@ -333,10 +467,10 @@ function ExperiencePage() {
   usePageTitle(`Experience | ${site.name}`)
   return (
     <>
-      <h1>Experience</h1>
+      <h1 className="page-title reveal">Experience</h1>
       <ol className="timeline">
         {experience.map((item) => (
-          <li key={item.org}>
+          <li className="reveal" key={item.org}>
             <p className="meta">{item.dates}</p>
             <h2>{item.org}</h2>
             <p className="role">{item.role}</p>
@@ -356,9 +490,9 @@ function EducationPage() {
   usePageTitle(`Education and Skills | ${site.name}`)
   return (
     <>
-      <h1>Education and Skills</h1>
+      <h1 className="page-title reveal">Education and Skills</h1>
       {education.map((item) => (
-        <section key={item.school}>
+        <section className="reveal" key={item.school}>
           <h2>{item.school}</h2>
           <p>{item.degree}</p>
           <p>{item.detail}</p>
@@ -374,7 +508,7 @@ function EducationPage() {
           ) : null}
         </section>
       ))}
-      <section>
+      <section className="reveal">
         <h2>Certifications</h2>
         <ul className="plain-list">
           {certifications.map((item) => (
@@ -382,7 +516,7 @@ function EducationPage() {
           ))}
         </ul>
       </section>
-      <section>
+      <section className="reveal">
         <h2>Skills</h2>
         <div className="skill-grid">
           {skills.map((group) => (
@@ -393,7 +527,7 @@ function EducationPage() {
           ))}
         </div>
       </section>
-      <section>
+      <section className="reveal">
         <h2>Awards</h2>
         <ul className="plain-list">
           {awards.map((award) => (
@@ -409,17 +543,20 @@ function AboutPage() {
   usePageTitle(`About | ${site.name}`)
   return (
     <>
-      <section className="hero compact">
-        <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
-        <div>
-          <h1>About</h1>
+      <h1 className="page-title reveal">About me</h1>
+      <p className="lede center reveal">{site.headline}</p>
+      <div className="about-grid">
+        <div className="glass about-panel reveal">
+          <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
+          <p className="degree-line">{site.headline}</p>
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
           <p>{about.connect}</p>
         </div>
-      </section>
-      <section>
+        <AboutFacts />
+      </div>
+      <section className="reveal">
         <h2>Languages</h2>
         <ul className="plain-list">
           {about.languages.map((language) => (
@@ -427,14 +564,14 @@ function AboutPage() {
           ))}
         </ul>
       </section>
-      <section>
+      <section className="reveal">
         <h2>Publication</h2>
         <p>
           {publication.title}. {publication.detail}
         </p>
         <p>{publication.progress}</p>
       </section>
-      <section>
+      <section className="reveal">
         <h2>Volunteer</h2>
         <ol className="timeline">
           {volunteer.map((item) => (
@@ -455,19 +592,21 @@ function ContactPage() {
   usePageTitle(`Contact | ${site.name}`)
   return (
     <>
-      <h1>Contact</h1>
-      <p>{about.connect}</p>
-      <ul className="contact-list">
-        <li>
-          <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
-        </li>
-        <li>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </li>
-        <li>
-          <a href={site.linkedin}>{site.linkedinLabel}</a>
-        </li>
-      </ul>
+      <h1 className="page-title reveal">Contact</h1>
+      <div className="glass contact-panel reveal">
+        <p>{about.connect}</p>
+        <ul className="contact-list">
+          <li>
+            <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href={site.linkedin}>{site.linkedinLabel}</a>
+          </li>
+        </ul>
+      </div>
     </>
   )
 }
@@ -487,7 +626,7 @@ export default function App() {
           path="*"
           element={
             <>
-              <h1>Page not found</h1>
+              <h1 className="page-title">Page not found</h1>
               <p>
                 <Link to="/">Back home</Link>
               </p>
