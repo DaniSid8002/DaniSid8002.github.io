@@ -223,12 +223,42 @@ h3,
 }
 
 .hero {
-  min-height: 52vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  min-height: 62vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 2.5rem 3rem;
+  align-items: center;
   padding: 3.5rem 0 1rem;
+}
+
+.hero-now {
+  padding: 1.4rem 1.5rem 1.5rem;
+  border-radius: 16px;
+  border-top: 3px solid var(--accent);
+}
+
+.hero-now h2 {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.hero-now ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.hero-now li {
+  display: grid;
+  gap: 0.1rem;
+  color: var(--muted);
+}
+
+.hero-now li span {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .hero h1 {
@@ -1002,6 +1032,13 @@ td {
   background: #111;
 }
 
+.project-cover.contain {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
 .project-sections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1172,9 +1209,46 @@ td {
   margin-top: 1.4rem;
 }
 
-.edu-card h2 {
+.edu-card.edu-current {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.edu-card.edu-current .edu-logo {
+  height: auto;
+  min-height: 180px;
+  margin: 0;
+  align-self: stretch;
+}
+
+.edu-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
   margin: 0 0 0.45rem;
+}
+
+.edu-card h2 {
+  margin: 0;
   font-size: 1.15rem;
+}
+
+.current-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 167, 255, 0.55);
+  background: rgba(90, 167, 255, 0.14);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .edu-card h3 {
@@ -1192,6 +1266,16 @@ td {
   .edu-facts div {
     grid-template-columns: 1fr;
     gap: 0.15rem;
+  }
+
+  .edu-card.edu-current {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-card.edu-current .edu-logo {
+    height: 72px;
+    min-height: 0;
+    margin: 0 0 1rem;
   }
 }
 
@@ -1262,7 +1346,18 @@ td {
 
   .hero {
     min-height: auto;
+    grid-template-columns: 1fr;
     padding-top: 3rem;
+  }
+
+  .edu-card.edu-current {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-card.edu-current .edu-logo {
+    height: 72px;
+    min-height: 0;
+    margin: 0 0 1rem;
   }
 
   .about-grid,

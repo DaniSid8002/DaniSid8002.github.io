@@ -455,17 +455,32 @@ function HomePage() {
   return (
     <>
       <section className="hero reveal">
-        <p className="eyebrow">Mechanical engineering</p>
-        <h1>{site.name}</h1>
-        <p className="lede">{site.headline}</p>
-        <div className="actions">
-          <Link className="button" to="/projects">
-            Projects
-          </Link>
-          <Link className="button secondary" to="/contact">
-            Contact
-          </Link>
+        <div className="hero-copy">
+          <p className="eyebrow">Mechanical engineering</p>
+          <h1>{site.name}</h1>
+          <p className="lede">{site.headline}</p>
+          <div className="actions">
+            <Link className="button" to="/projects">
+              Projects
+            </Link>
+            <Link className="button secondary" to="/contact">
+              Contact
+            </Link>
+          </div>
         </div>
+        <aside className="glass hero-now">
+          <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
+          <p className="meta">{site.location}</p>
+          <h2>Now</h2>
+          <ul>
+            {site.now.map((item) => (
+              <li key={item.label}>
+                <span>{item.label}</span>
+                {item.value}
+              </li>
+            ))}
+          </ul>
+        </aside>
       </section>
       <section className="about-section">
         <h2 className="section-title reveal">About me</h2>
@@ -601,8 +616,12 @@ function ProjectPage() {
         {project.notice ? <p className="notice">{project.notice}</p> : null}
         <p className="lede">{project.summary}</p>
       </header>
-      {project.cardImage ? (
-        <img className="project-cover reveal" src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
+      {project.coverImage || project.cardImage ? (
+        <img
+          className={`project-cover reveal${project.coverContain ? ' contain' : ''}`}
+          src={asset((project.coverImage || project.cardImage).src)}
+          alt={(project.coverImage || project.cardImage).alt}
+        />
       ) : null}
       {sections.length ? (
         <div className="project-sections">
@@ -811,43 +830,48 @@ function EducationPage() {
       <p className="lede center reveal">{site.headline}</p>
       <div className="edu-grid">
         {education.map((item) => (
-          <section className="glass edu-card reveal" key={item.school}>
+          <section className={`glass edu-card reveal${item.current ? ' edu-current' : ''}`} key={item.school}>
             <div className={`edu-logo ${item.logoTone}`}>
               <img src={asset(item.logo)} alt={item.logoAlt} />
             </div>
-            <h2>{item.school}</h2>
-            <p className="role">{item.degree}</p>
-            <p className="meta">{item.dates}</p>
-            {item.facts?.length ? (
-              <dl className="edu-facts">
-                {item.facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {item.activities?.length ? (
-              <>
-                <h3>Activities</h3>
-                <ul className="chip-list">
-                  {item.activities.map((activity) => (
-                    <li key={activity}>{activity}</li>
+            <div className="edu-body">
+              <div className="edu-heading">
+                <h2>{item.school}</h2>
+                {item.current ? <span className="current-tag">Current</span> : null}
+              </div>
+              <p className="role">{item.degree}</p>
+              <p className="meta">{item.dates}</p>
+              {item.facts?.length ? (
+                <dl className="edu-facts">
+                  {item.facts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
                   ))}
-                </ul>
-              </>
-            ) : null}
-            {item.coursework.length ? (
-              <>
-                <h3>Coursework</h3>
-                <ul className="chip-list">
-                  {item.coursework.map((course) => (
-                    <li key={course}>{course}</li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
+                </dl>
+              ) : null}
+              {item.activities?.length ? (
+                <>
+                  <h3>Activities</h3>
+                  <ul className="chip-list">
+                    {item.activities.map((activity) => (
+                      <li key={activity}>{activity}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {item.coursework.length ? (
+                <>
+                  <h3>Coursework</h3>
+                  <ul className="chip-list">
+                    {item.coursework.map((course) => (
+                      <li key={course}>{course}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
           </section>
         ))}
       </div>
