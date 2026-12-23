@@ -793,6 +793,63 @@ td {
   border-top: 3px solid var(--accent);
 }
 
+.edu-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+}
+
+.edu-logo.light {
+  background: #ffffff;
+}
+
+.edu-logo.dark {
+  background: #111111;
+}
+
+.edu-logo img {
+  max-width: 100%;
+  max-height: 52px;
+  object-fit: contain;
+}
+
+.recognition-section {
+  margin-top: 3.2rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.cert-card {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border-radius: 12px;
+}
+
+.cert-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.cert-card p {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.4rem;
+}
+
 .edu-card h2 {
   margin: 0 0 0.45rem;
   font-size: 1.15rem;
@@ -885,7 +942,8 @@ td {
   .skill-grid,
   .edu-grid,
   .project-sections,
-  .award-list {
+  .award-list,
+  .cert-grid {
     grid-template-columns: 1fr;
   }
 

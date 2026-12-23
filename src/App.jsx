@@ -5,6 +5,8 @@ import {
   awards,
   certifications,
   education,
+  highlights,
+  memberships,
   experience,
   filters,
   projects,
@@ -205,6 +207,8 @@ function Layout({ children }) {
           <a href={`mailto:${site.email}`}>{site.email}</a>
           {' · '}
           <a href={site.linkedin}>{site.linkedinLabel}</a>
+          {' · '}
+          <a href={site.github}>{site.githubLabel}</a>
         </p>
       </footer>
     </div>
@@ -328,6 +332,17 @@ function HomePage() {
           ))}
         </div>
       </section>
+      <section className="recognition-section">
+        <div className="section-heading reveal">
+          <h2>Recognition</h2>
+          <Link to="/education">Education and awards</Link>
+        </div>
+        <ul className="chip-list reveal">
+          {highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
     </>
   )
 }
@@ -441,8 +456,17 @@ function ProjectPage() {
           </div>
         </section>
       ) : null}
-      {project.images.length ? (
-        <section className="project-gallery reveal">
+            {project.links?.length ? (
+              <p className="project-links reveal">
+                {project.links.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            ) : null}
+            {project.images.length ? (
+              <section className="project-gallery reveal">
           <h2>Images</h2>
           <p className="hint">Select an image to zoom. Drawings are easier to read in the zoomed view.</p>
           <div className="gallery">
@@ -488,9 +512,23 @@ function EducationPage() {
       <div className="edu-grid">
         {education.map((item) => (
           <section className="glass edu-card reveal" key={item.school}>
+            <div className={`edu-logo ${item.logoTone}`}>
+              <img src={asset(item.logo)} alt={item.logoAlt} />
+            </div>
             <h2>{item.school}</h2>
             <p className="role">{item.degree}</p>
+            <p className="meta">{item.dates}</p>
             <p>{item.detail}</p>
+            {item.activities?.length ? (
+              <>
+                <h3>Activities</h3>
+                <ul className="chip-list">
+                  {item.activities.map((activity) => (
+                    <li key={activity}>{activity}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             {item.coursework.length ? (
               <>
                 <h3>Coursework</h3>
@@ -506,11 +544,28 @@ function EducationPage() {
       </div>
       <section className="reveal">
         <h2>Certifications</h2>
-        <ul className="chip-list cert-list">
+        <div className="cert-grid">
           {certifications.map((item) => (
-            <li key={item}>{item}</li>
+            <article className="glass cert-card" key={item.name}>
+              <h3>{item.name}</h3>
+              <p className="role">{item.issuer}</p>
+              <p className="meta">{item.date}</p>
+              <p>{item.detail}</p>
+            </article>
           ))}
-        </ul>
+        </div>
+      </section>
+      <section className="reveal">
+        <h2>Memberships</h2>
+        <div className="cert-grid">
+          {memberships.map((item) => (
+            <article className="glass cert-card" key={item.org}>
+              <h3>{item.org}</h3>
+              <p className="role">{item.role}</p>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
       </section>
       <section className="reveal">
         <h2>Skills</h2>
@@ -604,6 +659,9 @@ function ContactPage() {
           </li>
           <li>
             <a href={site.linkedin}>{site.linkedinLabel}</a>
+          </li>
+          <li>
+            <a href={site.github}>{site.githubLabel}</a>
           </li>
         </ul>
       </div>

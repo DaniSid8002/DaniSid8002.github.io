@@ -6,6 +6,8 @@ export const site = {
   personalEmail: 'dani.siddiquie@gmail.com',
   linkedin: 'https://www.linkedin.com/in/daniyal-siddiquie-760a392a9',
   linkedinLabel: 'linkedin.com/in/daniyal-siddiquie-760a392a9',
+  github: 'https://github.com/DaniSid8002',
+  githubLabel: 'github.com/DaniSid8002',
   photo: 'images/portrait.jpg',
   photoAlt: 'Portrait of Daniyal Siddiquie',
   featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
@@ -13,13 +15,13 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    'Mechanical Engineering student at the Georgia Institute of Technology planning to minor in Robotics and AI/ML, with a strong interest in futuristic robotics, intelligent systems, and human centered technology. Experienced in robotics engineering, STEM outreach, leadership, and programming.',
+    'Mechanical Engineering student at the Georgia Institute of Technology planning to minor in Robotics and AI/ML, with a strong interest in futuristic robotics, intelligent systems, and human centered technology. I am a member of ASME. Experienced in robotics engineering, STEM outreach, leadership, and programming.',
     'Passionate about building innovative technologies that create meaningful real world impact. Currently seeking research, technical, and collaborative opportunities to grow, learn, and contribute.',
   ],
   facts: [
+    { value: '3.61', label: 'GPA at Georgia Tech' },
     { value: '2029', label: 'Expected graduation' },
-    { value: 'Atlanta', label: 'Current location' },
-    { value: 'Robotics', label: 'Planned minor, with AI/ML' },
+    { value: '36', label: 'ACT score' },
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
@@ -251,6 +253,55 @@ export const projects = [
     role: 'I authored, edited, and self-published the book.',
     images: [],
   },
+  {
+    slug: 'valo-analyzer',
+    title: 'Valorant Performance Analyzer',
+    meta: 'Personal software project',
+    filters: ['software'],
+    summary:
+      'I built a Python tool that pulls recent Valorant matches from the HenrikDev API, caches them, and shows the results in a terminal or a Streamlit dashboard.',
+    role: 'I built the API client, local cache, command-line tables, and Streamlit dashboard.',
+    process: [
+      'The tool reads public match data from the HenrikDev API and caches past matches locally, because those matches do not change.',
+      'The Streamlit app filters matches and charts win rate, kill/death ratio, trends, play time, and kill and death locations on each map.',
+      'The command-line version prints recent matches and summary tables.',
+    ],
+    links: [
+      { href: 'https://github.com/DaniSid8002/ValoAnalyzer', label: 'View on GitHub' },
+    ],
+    images: [],
+  },
+  {
+    slug: 'robot-tour',
+    title: 'Science Olympiad Robot Tour',
+    meta: 'Science Olympiad, 2023 to 2024',
+    filters: ['electronics', 'software'],
+    summary:
+      'I built a MakeCode micro:bit project for the Science Olympiad Robot Tour event.',
+    role: 'I wrote the Robot Tour program as a MakeCode project that can also be imported as a micro:bit extension.',
+    process: [
+      'The project is published as a MakeCode repository and a GitHub Pages page.',
+    ],
+    links: [
+      { href: 'https://github.com/DaniSid8002/RobotTour23-24', label: 'View on GitHub' },
+      { href: 'https://danisid8002.github.io/RobotTour23-24/', label: 'Open the project page' },
+    ],
+    images: [],
+  },
+  {
+    slug: 'fatigue-cycle-counting',
+    title: 'Fatigue Cycle Counting',
+    meta: 'UCF Mechanics of Materials Research Group, 2026',
+    filters: ['software'],
+    summary:
+      'With Ali P. Gordon, I worked on a Python script that counts fatigue cycles in time-series load data with the Hayes range-pair method.',
+    role: 'I am listed as an author with Ali P. Gordon. The script reads a CSV of time and signal values, finds turning points, and counts half cycles and full cycles.',
+    process: [
+      'The script follows a Hayes range-pair count in the style of ASTM E1049.',
+      'It writes the counted cycles, with range and mean, to a CSV file and can plot the signal and a histogram of cycle ranges.',
+    ],
+    images: [],
+  },
 ]
 
 export const experience = [
@@ -274,7 +325,7 @@ export const experience = [
   {
     org: 'UCF Mechanics of Materials Research Group',
     role: 'Student Researcher',
-    dates: 'Sep 2025 – Present',
+    dates: 'Sep 2025 – Jul 2026',
     points: [
       'Cut structural perturbation analysis runtime by 25% by developing signal processing pipelines in Python, R, and MATLAB.',
       'Mapped failure modes and evaluated structural reliability under thermal and stress loads by executing 100+ finite-element simulations.',
@@ -359,32 +410,75 @@ export const education = [
   {
     school: 'Georgia Institute of Technology',
     degree: 'B.S. Mechanical Engineering',
+    dates: 'Aug 2026 – Present',
     detail: 'GPA 3.61/4.00. Expected May 2029. Planning to minor in Robotics and AI/ML.',
+    logo: 'images/logos/georgia-tech-2021.svg',
+    logoAlt: 'Georgia Institute of Technology logo',
+    logoTone: 'dark',
+    activities: ['Yellow Jacket Space Program', 'HyTech Racing', 'ASME'],
     coursework: [
       'Linear Algebra',
-      'Calculus I–II',
-      'Physics',
-      'Statics',
-      'Engineering Materials',
-      'Engineering Graphics',
+      'Calculus I',
+      'Calculus II',
+      'Physics 2211',
+      'Statics (COE 2001)',
+      'Principles of Material Science (MSE 2001)',
+      'Engineering Graphics (ME 1670)',
     ],
   },
   {
     school: 'Valencia College',
-    degree: 'Associate in Arts',
-    detail: 'Issued May 2026.',
-    coursework: [],
+    degree: 'Associate in Arts, dual enrollment',
+    dates: 'Aug 2025 – May 2026',
+    detail: 'GPA 4.00. President’s List Honor Roll. Associate in Arts issued May 2026.',
+    logo: 'images/logos/valencia.svg',
+    logoAlt: 'Valencia College logo',
+    logoTone: 'light',
+    coursework: [
+      'SLS-1122 New Student Experience',
+      'COP-2822C Web Development 1',
+      'SPC 1608 Fundamentals of Speech',
+      'HUM 1020 Introduction to Humanities',
+      'FIN 2010 Personal Investments',
+    ],
+  },
+  {
+    school: 'University of Central Florida',
+    degree: 'Dual enrollment',
+    dates: 'Aug 2025 – May 2026',
+    detail: 'GPA 4.00.',
+    logo: 'images/logos/ucf.svg',
+    logoAlt: 'University of Central Florida logo',
+    logoTone: 'dark',
+    coursework: ['LIT 2110 World Literature 1'],
   },
   {
     school: 'University of Florida',
     degree: 'Dual enrollment',
-    detail: '2025. EEL3872, Artificial Intelligence Fundamentals.',
-    coursework: [],
+    dates: 'Jan 2025 – May 2025',
+    detail: 'EEL 3872, Artificial Intelligence Fundamentals.',
+    logo: 'images/logos/uf.svg',
+    logoAlt: 'University of Florida logo',
+    logoTone: 'light',
+    coursework: ['EEL 3872 Artificial Intelligence Fundamentals'],
   },
   {
     school: 'Orlando Science High School',
     degree: 'Class of 2026',
-    detail: 'Valedictorian. GPA 4.0 unweighted, 5.385 weighted.',
+    dates: 'Aug 2022 – May 2026',
+    detail:
+      'Valedictorian. GPA 4.00 unweighted, 5.385 weighted. 18 AP courses. 11 AP exam scores of 5 and 3 scores of 4. SAT 1540, ACT 36, PSAT 1500.',
+    logo: 'images/logos/oshs.png',
+    logoAlt: 'Orlando Science Schools logo',
+    logoTone: 'light',
+    activities: [
+      'FTC Robotics',
+      'Science Olympiad',
+      'Mu Alpha Theta Honor Society',
+      'National Honor Society',
+      'Chess Club',
+      'UNESCO',
+    ],
     coursework: [
       'AP Biology',
       'AP Calculus AB',
@@ -405,9 +499,37 @@ export const education = [
 ]
 
 export const certifications = [
-  'Associate in Arts, Valencia College, May 2026',
-  'Autodesk Certified User, Certiport, February 2025',
-  'Mastercard Cybersecurity Job Simulation, Forage, May 2025',
+  {
+    name: 'Associate in Arts',
+    issuer: 'Valencia College',
+    date: 'May 2026',
+    detail: 'Issued after dual enrollment.',
+  },
+  {
+    name: 'Autodesk Certified User',
+    issuer: 'Certiport, A Pearson VUE Business',
+    date: 'February 2025',
+    detail: 'AutoCAD and computer-aided design.',
+  },
+  {
+    name: 'Mastercard Cybersecurity Job Simulation',
+    issuer: 'Forage',
+    date: 'May 2025',
+    detail: 'Job simulation covering a cybersecurity workflow.',
+  },
+]
+
+export const memberships = [
+  {
+    org: 'ASME',
+    role: 'Member',
+    detail: 'American Society of Mechanical Engineers.',
+  },
+  {
+    org: 'Mu Alpha Theta Honor Society',
+    role: 'Member',
+    detail: 'Math contests including FAMAT and AMC, peer tutoring, and math outreach. January 2023 to present.',
+  },
 ]
 
 export const skills = [
@@ -429,7 +551,7 @@ export const skills = [
   },
   {
     group: 'Frameworks and tools',
-    items: ['React.js', 'Node.js', 'Streamlit', 'Git'],
+    items: ['React.js', 'Node.js', 'Streamlit', 'Git', 'Plotly'],
   },
 ]
 
@@ -437,11 +559,12 @@ export const awards = [
   '2026 United States Presidential Scholars Candidate',
   'Valedictorian, Orlando Science High School',
   'National Merit Semifinalist',
-  'AP Scholar with Distinction',
+  'AP Scholar with Distinction, twice',
   'College Board National Recognition Award',
-  'ACT 36',
+  'ACT 36, ACT Perfect Scorer Award',
   'SAT 1540',
   'PSAT 1500, 224 index',
+  'United Nations Global InnerView Award',
   'FTC World Championship qualification (team)',
   '1st Place Control Award, FTC, 2024 (team)',
   '1st Place Motivate Award, FTC, 2025 (team)',
@@ -451,11 +574,22 @@ export const awards = [
   'Science Olympiad, 1st Place team, Orlando Regional, 2025',
   'Science Olympiad, 6th Place, Georgia Tech Invitational',
   'Science Olympiad, top 6, Rickards National Invitational',
+  'Science Olympiad, 5th Place Optics, Rickards National Invitational',
   'Math Kangaroo, 2nd Place Florida and 48th National, 2025',
   'Math Kangaroo, 5th Place Florida and 55th National, 2024',
   'National History Day, regional 2nd Place twice, state qualifier twice',
   'Rotary Club Essay Contest Winner',
   'Duke TIP Selectee',
+  'Orange County Chess Tournament, 4th Place',
+]
+
+export const highlights = [
+  'Member of ASME',
+  '2026 United States Presidential Scholars Candidate',
+  'National Merit Semifinalist',
+  'Valedictorian',
+  'Autodesk Certified User',
+  'Associate in Arts, Valencia College',
 ]
 
 export const volunteer = [
