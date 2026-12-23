@@ -21,7 +21,7 @@ export const about = {
   facts: [
     { value: '3.61', label: 'GPA at Georgia Tech' },
     { value: '2029', label: 'Expected graduation' },
-    { value: '36', label: 'ACT score' },
+    { value: '1540', label: 'SAT score' },
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
@@ -269,6 +269,24 @@ export const projects = [
     links: [
       { href: 'https://github.com/DaniSid8002/ValoAnalyzer', label: 'View on GitHub' },
     ],
+    program: {
+      title: 'What the program does',
+      intro:
+        'ValoAnalyzer is a local Python app. It needs a HenrikDev API key and runs on your machine, so this page describes the program and links to the source.',
+      points: [
+        'The command-line version prints recent matches and summary tables with python -m src.main.',
+        'The Streamlit dashboard filters matches and charts win rate, kill/death ratio, ACS, ADR, headshot rate, and first bloods.',
+        'Maps, agents, and roles each have their own breakdown. Trends show rolling win rate, kill/death over time, and streaks.',
+        'A day-and-hour heatmap shows when matches were played, and a kill map plots kills and deaths on each map minimap.',
+        'Past matches are cached locally, because those matches do not change.',
+      ],
+      sample: `=== Last 5 matches ===
+Date        Map          Agent      K/D/A      Result
+-----------------------------------------------------
+2026-06-10  Ascent       Jett       21/14/5    WIN  (13-11)
+2026-06-09  Bind         Sage       8/12/9     LOSS (9-13)`,
+      sampleNote: 'Sample command-line layout from the project README. These rows are the README example, not a live match history.',
+    },
     images: [],
   },
   {
@@ -284,8 +302,45 @@ export const projects = [
     ],
     links: [
       { href: 'https://github.com/DaniSid8002/RobotTour23-24', label: 'View on GitHub' },
+      { href: 'https://makecode.microbit.org/#pub:github:DaniSid8002/RobotTour23-24', label: 'Open the blocks in MakeCode' },
       { href: 'https://danisid8002.github.io/RobotTour23-24/', label: 'Open the project page' },
     ],
+    embed: {
+      src: 'https://makecode.microbit.org/---run?id=github:DaniSid8002/RobotTour23-24',
+      title: 'Robot Tour MakeCode simulator',
+    },
+    code: {
+      title: 'Program',
+      language: 'MakeCode TypeScript',
+      source: 'https://github.com/DaniSid8002/RobotTour23-24/blob/master/main.ts',
+      text: `input.onButtonPressed(Button.A, function () {
+    motion.setPowers(MotorPower.ON)
+})
+basic.forever(function () {
+    while (input.runningTime() < 5000) {
+        basic.showNumber(2)
+        motion.setPowers(MotorPower.ON)
+        motion.driveStraight(5)
+    }
+    while (input.runningTime() == 5000) {
+        basic.showNumber(3)
+        motion.setPowers(MotorPower.OFF)
+    }
+    motion.setPowers(MotorPower.OFF)
+    while (input.runningTime() > 5000 && input.runningTime() < 10500) {
+        basic.showNumber(4)
+        motion.setPowers(MotorPower.ON)
+        motion.turnRight(5)
+    }
+    basic.showNumber(5)
+    basic.pause(1000)
+    // motion.turnRight(10)
+    // while (input.runningTime() < 500) {
+    // motion.driveStraight(10)
+    // }
+    basic.pause(1000)
+})`,
+    },
     images: [],
   },
   {
@@ -307,6 +362,9 @@ export const projects = [
 export const experience = [
   {
     org: 'Yellow Jacket Space Program',
+    logo: 'images/logos/yjsp.webp',
+    logoAlt: 'Yellow Jacket Space Program logo',
+    logoPlate: 'light',
     role: 'Avionics Hardware Engineer',
     dates: 'Sep 2026 – Present',
     points: [
@@ -316,6 +374,9 @@ export const experience = [
   },
   {
     org: 'HyTech Racing at Georgia Tech',
+    logo: 'images/logos/hytech.png',
+    logoAlt: 'HyTech Racing logo',
+    logoPlate: 'light',
     role: 'Mechanical Engineer',
     dates: 'Sep 2026 – Present',
     points: [
@@ -324,6 +385,9 @@ export const experience = [
   },
   {
     org: 'UCF Mechanics of Materials Research Group',
+    logo: 'images/logos/ucf.svg',
+    logoAlt: 'University of Central Florida logo',
+    logoPlate: 'dark',
     role: 'Student Researcher',
     dates: 'Sep 2025 – Jul 2026',
     points: [
@@ -334,6 +398,10 @@ export const experience = [
   },
   {
     org: 'CSR-X International Summer Research Program',
+    logo: 'images/logos/csrx-light.png',
+    logoDark: 'images/logos/csrx-dark.png',
+    logoAlt: 'CSR-X logo',
+    logoPlate: 'tall',
     role: 'AI/ML Research Intern',
     dates: 'Jun 2025 – Dec 2025',
     points: [
@@ -344,6 +412,9 @@ export const experience = [
   },
   {
     org: 'FTC Team 22012, Loose Screws',
+    logo: 'images/logos/loose-screws.png',
+    logoAlt: 'Loose Screws team logo',
+    logoPlate: 'plain',
     role: 'Mechanical and Electrical Engineer',
     dates: 'Aug 2022 – Present',
     points: [
@@ -353,6 +424,9 @@ export const experience = [
   },
   {
     org: 'FTC Team 22012, Loose Screws',
+    logo: 'images/logos/loose-screws.png',
+    logoAlt: 'Loose Screws team logo',
+    logoPlate: 'plain',
     role: 'Mechanical Outreach',
     dates: 'Aug 2023 – Present',
     points: [
@@ -362,6 +436,9 @@ export const experience = [
   },
   {
     org: 'FTC Team 31000, VANTA',
+    logo: 'images/logos/first.png',
+    logoAlt: 'FIRST logo',
+    logoPlate: 'first',
     role: 'Build and Mechanical Team',
     dates: '2025 – 2026',
     points: [
@@ -371,6 +448,9 @@ export const experience = [
   },
   {
     org: 'FTC Team 22012, Loose Screws',
+    logo: 'images/logos/loose-screws.png',
+    logoAlt: 'Loose Screws team logo',
+    logoPlate: 'plain',
     role: 'Assistant Design and CAD',
     dates: 'Aug 2022 – May 2023',
     points: [
@@ -379,6 +459,9 @@ export const experience = [
   },
   {
     org: 'Bright Minds Inc.',
+    logo: 'images/logos/bright-minds.png',
+    logoAlt: 'Bright Minds logo',
+    logoPlate: 'light',
     role: 'Treasurer and CFO',
     dates: 'Aug 2024 – Present',
     points: [
@@ -388,6 +471,9 @@ export const experience = [
   },
   {
     org: 'Science Olympiad',
+    logo: 'images/logos/science-olympiad.png',
+    logoAlt: 'Science Olympiad logo',
+    logoPlate: 'dark wide',
     role: 'Co-Captain',
     dates: 'Aug 2022 – Present',
     points: [
@@ -398,6 +484,7 @@ export const experience = [
   },
   {
     org: 'National Honor Society',
+    monogram: 'NHS',
     role: 'Vice President',
     dates: 'Aug 2024 – Present',
     points: [
@@ -414,7 +501,7 @@ export const education = [
     detail: 'GPA 3.61/4.00. Expected May 2029. Planning to minor in Robotics and AI/ML.',
     logo: 'images/logos/georgia-tech-2021.svg',
     logoAlt: 'Georgia Institute of Technology logo',
-    logoTone: 'dark',
+    logoTone: 'light',
     activities: ['Yellow Jacket Space Program', 'HyTech Racing', 'ASME'],
     coursework: [
       'Linear Algebra',
@@ -622,6 +709,23 @@ export const volunteer = [
     role: 'Volunteer',
     dates: 'May 2018 – Jun 2018',
     detail: 'Sorted, packed, and distributed food. About 15 hours.',
+  },
+]
+
+export const githubRepos = [
+  {
+    name: 'ValoAnalyzer',
+    slug: 'valo-analyzer',
+    href: 'https://github.com/DaniSid8002/ValoAnalyzer',
+    language: 'Python',
+    detail: 'Valorant match analyzer with a command-line view and a Streamlit dashboard.',
+  },
+  {
+    name: 'RobotTour23-24',
+    slug: 'robot-tour',
+    href: 'https://github.com/DaniSid8002/RobotTour23-24',
+    language: 'TypeScript',
+    detail: 'MakeCode micro:bit project for Science Olympiad Robot Tour.',
   },
 ]
 
