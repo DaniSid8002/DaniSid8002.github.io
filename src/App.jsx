@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import {
+  about,
   awards,
   education,
   experience,
@@ -61,6 +62,9 @@ function Layout({ children }) {
           <NavLink to="/education" onClick={() => setMenuOpen(false)}>
             Education
           </NavLink>
+          <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+            About
+          </NavLink>
           <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </NavLink>
@@ -79,6 +83,8 @@ function Layout({ children }) {
           {site.name} · {site.location}
         </p>
         <p>
+          <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
+          {' · '}
           <a href={`mailto:${site.email}`}>{site.email}</a>
           {' · '}
           <a href={site.linkedin}>{site.linkedinLabel}</a>
@@ -380,13 +386,37 @@ function EducationPage() {
   )
 }
 
+function AboutPage() {
+  usePageTitle(`About | ${site.name}`)
+  return (
+    <>
+      <h1>About</h1>
+      {about.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      <p>{about.connect}</p>
+      <ul className="contact-list">
+        <li>
+          <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+      </ul>
+    </>
+  )
+}
+
 function ContactPage() {
   usePageTitle(`Contact | ${site.name}`)
   return (
     <>
       <h1>Contact</h1>
-      <p>Email and LinkedIn are the best ways to reach me.</p>
+      <p>{about.connect}</p>
       <ul className="contact-list">
+        <li>
+          <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
+        </li>
         <li>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </li>
@@ -407,6 +437,7 @@ export default function App() {
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/education" element={<EducationPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route
           path="*"

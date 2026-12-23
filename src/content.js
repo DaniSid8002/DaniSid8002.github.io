@@ -3,9 +3,19 @@ export const site = {
   headline: 'Mechanical Engineering student at Georgia Tech.',
   location: 'Atlanta, GA',
   email: 'dsiddiquie6@gatech.edu',
+  personalEmail: 'dani.siddiquie@gmail.com',
   linkedin: 'https://www.linkedin.com/in/daniyal-siddiquie-760a392a9',
   linkedinLabel: 'linkedin.com/in/daniyal-siddiquie-760a392a9',
   featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
+}
+
+export const about = {
+  paragraphs: [
+    'Mechanical Engineering student at the Georgia Institute of Technology planning to minor in Robotics and AI/ML, with a strong interest in futuristic robotics, intelligent systems, and human centered technology. Experienced in robotics engineering, STEM outreach, leadership, and programming.',
+    'Passionate about building innovative technologies that create meaningful real world impact. Currently seeking research, technical, and collaborative opportunities to grow, learn, and contribute.',
+  ],
+  connect:
+    'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
 }
 
 export const filters = [

@@ -22,7 +22,7 @@ npm run preview
 2. Put compressed images in `public/images/`.
 3. Reference each image as `images/filename.jpg`.
 
-Do not add a phone number. The current resume PDF still includes a phone number, so it is not published on this site. Add a phone-free resume later and link it from the Home and Contact pages.
+Do not add a phone number. The resume PDF is not published on this site.
 
 ## Deploy from GitHub Pages
 
@@ -39,14 +39,6 @@ The workflow installs dependencies with `npm ci`, builds the site, copies `index
 The portfolio PDF uses the same repair photo for both "Into the Deep robot (team)" and "Repairing the robot between matches." The site keeps both captions and shows that one photo twice.
 
 Vite `base` is `/` because this is a user site at the domain root.
-
-## Before publishing
-
-- Ask teammates before posting photos or CAD that include their work or faces.
-- Ask the UCF mentor what research details can be public.
-- Check ME 1670 rules on posting coursework.
-- Remove the phone number from any downloadable resume.
-- Click every link and test on a phone.
 
 ## Role wording
 
