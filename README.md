@@ -36,6 +36,8 @@ The live site is a GitHub user site. The repository name must be `DaniSid8002.gi
 
 The workflow installs dependencies with `npm ci`, builds the site, copies `index.html` to `404.html` so project URLs work on refresh, and publishes the `dist` folder. The site URL is `https://danisid8002.github.io/`.
 
+The portfolio PDF uses the same repair photo for both "Into the Deep robot (team)" and "Repairing the robot between matches." The site keeps both captions and shows that one photo twice.
+
 Vite `base` is `/` because this is a user site at the domain root.
 
 ## Before publishing

@@ -93,7 +93,7 @@ export const projects = [
       'Team results: the team qualified for the FTC World Championship, earned 1st Place Control Award, and earned 3rd Place Inspire Award at State. On the Into the Deep robot, the team drivetrain was a 14 x 14 in belted drivetrain with faster motors that raised top speed to about 70 in/s. The team intake and outtake used a coaxial virtual four-bar that rotates on two axes. A motor trade-off cut sample cycle time from 10 s to 7 s.',
     images: [
       { src: 'images/ftc-rookie-robot.jpg', alt: 'Rookie season FTC robot, team 22012', caption: 'Rookie season robot (team)' },
-      { src: 'images/ftc-into-the-deep-robot.jpg', alt: 'Into the Deep FTC robot on a workbench', caption: 'Into the Deep robot (team)' },
+      { src: 'images/ftc-into-the-deep-robot.jpg', alt: 'Person repairing an FTC robot with pocketed metal side plates', caption: 'Into the Deep robot (team)' },
       { src: 'images/ftc-decode-cad.jpg', alt: 'Team CAD model of the Decode robot', caption: 'Decode robot (team CAD)' },
       { src: 'images/ftc-launcher-prototype.jpg', alt: 'Onshape model of an early paper airplane launcher prototype', caption: 'Launcher prototype (my CAD)' },
       { src: 'images/ftc-launcher-study.jpg', alt: 'Onshape screenshot of the plane launcher study', caption: 'Launcher study (my CAD)' },

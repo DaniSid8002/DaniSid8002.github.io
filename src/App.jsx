@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import {
   awards,
@@ -90,25 +90,39 @@ function Layout({ children }) {
 
 function ZoomImage({ image }) {
   const [open, setOpen] = useState(false)
+  const closeRef = useRef(null)
+  const triggerRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
+    closeRef.current?.focus()
     function onKey(event) {
       if (event.key === 'Escape') setOpen(false)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      triggerRef.current?.focus()
+    }
   }, [open])
 
   return (
     <>
-      <button className="image-button" type="button" onClick={() => setOpen(true)}>
+      <button ref={triggerRef} className="image-button" type="button" onClick={() => setOpen(true)}>
         <img src={asset(image.src)} alt={image.alt} />
         {image.caption ? <span className="caption">{image.caption}</span> : null}
       </button>
       {open ? (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt}>
-          <button className="lightbox-close" type="button" onClick={() => setOpen(false)}>
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={image.alt}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpen(false)
+          }}
+        >
+          <button ref={closeRef} className="lightbox-close" type="button" onClick={() => setOpen(false)}>
             Close
           </button>
           <img src={asset(image.src)} alt={image.alt} />
@@ -123,7 +137,7 @@ function ProjectCard({ project }) {
     <article className="card">
       <Link to={`/projects/${project.slug}`}>
         {project.cardImage ? (
-          <img src={asset(project.cardImage.src)} alt="" />
+          <img src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
         ) : (
           <div className="card-fallback" aria-hidden="true" />
         )}
