@@ -49,7 +49,7 @@ function useReveal(dependency) {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' },
     )
     const watch = (root) => {
       if (root.nodeType !== 1) return
@@ -390,23 +390,23 @@ function ProjectPage() {
   ].filter(Boolean)
 
   return (
-    <article className="project reveal">
-      <Link className="back-link" to="/projects">
+    <article className="project">
+      <Link className="back-link reveal" to="/projects">
         Back to projects
       </Link>
-      <header className="project-hero">
+      <header className="project-hero reveal">
         <p className="eyebrow">{project.meta}</p>
         <h1>{project.title}</h1>
         {project.notice ? <p className="notice">{project.notice}</p> : null}
         <p className="lede">{project.summary}</p>
       </header>
       {project.cardImage ? (
-        <img className="project-cover" src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
+        <img className="project-cover reveal" src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
       ) : null}
       {sections.length ? (
         <div className="project-sections">
           {sections.map((section) => (
-            <section className="glass project-block" key={section.title}>
+            <section className="glass project-block reveal" key={section.title}>
               <h2>{section.title}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -416,7 +416,7 @@ function ProjectPage() {
         </div>
       ) : null}
       {project.measurements ? (
-        <section className="glass project-block">
+        <section className="glass project-block reveal">
           <h2>Measurement table</h2>
           <div className="table-wrap">
             <table>
@@ -442,7 +442,7 @@ function ProjectPage() {
         </section>
       ) : null}
       {project.images.length ? (
-        <section className="project-gallery">
+        <section className="project-gallery reveal">
           <h2>Images</h2>
           <p className="hint">Select an image to zoom. Drawings are easier to read in the zoomed view.</p>
           <div className="gallery">
