@@ -6,6 +6,8 @@ export const site = {
   personalEmail: 'dani.siddiquie@gmail.com',
   linkedin: 'https://www.linkedin.com/in/daniyal-siddiquie-760a392a9',
   linkedinLabel: 'linkedin.com/in/daniyal-siddiquie-760a392a9',
+  photo: 'images/portrait.jpg',
+  photoAlt: 'Portrait of Daniyal Siddiquie',
   featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
 }
 
@@ -16,6 +18,11 @@ export const about = {
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
+  languages: [
+    'English, native or bilingual proficiency',
+    'Urdu, limited working proficiency',
+    'Spanish, limited working proficiency',
+  ],
 }
 
 export const filters = [
@@ -85,15 +92,15 @@ export const projects = [
   {
     slug: 'ftc-robotics',
     title: 'FTC Robotics',
-    meta: 'Teams 22012 and 31000, 2022 to 2026',
+    meta: 'Teams 22012 and 31000, 2022 to present',
     filters: ['cad', 'electronics', 'team'],
     cardImage: {
       src: 'images/ftc-decode-cad.jpg',
       alt: 'Team CAD model of the Decode FTC robot',
     },
     summary:
-      'I worked on FTC teams 22012 and 31000 from 2022 to 2026. My role was mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming.',
-    role: 'My work was mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming. The drivetrain, virtual four-bar, and cycle-time change below are team results.',
+      'I work with FTC teams 22012 and 31000. On team 22012 I am a mechanical and electrical engineer, designing, fabricating, and integrating robot subsystems.',
+    role: 'On team 22012 I collaborate with teammates to design, develop, fabricate, and integrate key robot subsystems. The drivetrain, virtual four-bar, and cycle-time change below are team results.',
     process: [
       'I modeled an early prototype of the paper airplane launching mechanism in Onshape.',
       'At an Into the Deep meet, I repaired the broken hook and part of the outtake bucket before the next match.',
@@ -205,6 +212,40 @@ export const projects = [
       { src: 'images/force-sensor-setup.jpg', alt: 'Sensor, breadboard, and Arduino for the force and mass device', caption: 'Sensor, breadboard and Arduino' },
     ],
   },
+  {
+    slug: 'stock-prediction',
+    title: 'Stock Price Prediction',
+    meta: 'Independent project',
+    filters: ['software'],
+    summary:
+      'I built a TensorFlow LSTM model for stock price prediction with sentiment analysis, using Node.js REST APIs and React.js for visualization.',
+    role: 'I built the model, the data APIs, and the visualization.',
+    process: [
+      'The model is a TensorFlow LSTM neural network.',
+      'Sentiment analysis is part of the prediction work.',
+      'Node.js REST APIs and React.js are used for data visualization.',
+    ],
+    images: [],
+  },
+  {
+    slug: 'tumor-classification',
+    title: 'Breast Tumor Classification',
+    meta: 'Independent project',
+    filters: ['software'],
+    summary: 'I built a deep learning model for breast tumor classification.',
+    role: 'I built the classification model.',
+    images: [],
+  },
+  {
+    slug: 'robot-muscles-book',
+    title: 'Move Like Us! The Science of Robot Muscles',
+    meta: 'STEM book, 2025',
+    filters: [],
+    summary:
+      'I authored, edited, and self-published a STEM book for young robotics readers. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using Penn State materials studies.',
+    role: 'I authored, edited, and self-published the book.',
+    images: [],
+  },
 ]
 
 export const experience = [
@@ -218,8 +259,8 @@ export const experience = [
     ],
   },
   {
-    org: 'Georgia Tech HyTech Racing',
-    role: 'Mechanical Team Engineer',
+    org: 'HyTech Racing at Georgia Tech',
+    role: 'Mechanical Engineer',
     dates: 'Sep 2026 – Present',
     points: [
       'Training in the design, analysis, and fabrication of mechanical components and assemblies for a Formula SAE electric race car using CATIA and Ansys.',
@@ -227,8 +268,8 @@ export const experience = [
   },
   {
     org: 'UCF Mechanics of Materials Research Group',
-    role: 'Undergraduate Researcher',
-    dates: 'Sep 2025 – Jul 2026',
+    role: 'Student Researcher',
+    dates: 'Sep 2025 – Present',
     points: [
       'Cut structural perturbation analysis runtime by 25% by developing signal processing pipelines in Python, R, and MATLAB.',
       'Mapped failure modes and evaluated structural reliability under thermal and stress loads by executing 100+ finite-element simulations.',
@@ -242,34 +283,127 @@ export const experience = [
     points: [
       'Evaluated neural network resilience across 50+ structural and data perturbation scenarios by designing Python experimental frameworks.',
       'Investigated biologically inspired self-healing neural networks for adaptive learning and redundancy in autonomous systems.',
+      'Presented findings at the symposium and created a research poster.',
     ],
   },
   {
-    org: 'FTC Robotics',
-    role: 'Mechanical and Hardware Designer',
-    dates: 'Sep 2022 – May 2026',
+    org: 'FTC Team 22012, Loose Screws',
+    role: 'Mechanical and Electrical Engineer',
+    dates: 'Aug 2022 – Present',
     points: [
-      'Mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming.',
+      'Collaborate with teammates to design, develop, fabricate, and integrate key robot subsystems for the game challenge and competition.',
       'The team qualified for the FTC World Championship and earned 1st Place Control Award and 3rd Place Inspire Award at State.',
+    ],
+  },
+  {
+    org: 'FTC Team 22012, Loose Screws',
+    role: 'Mechanical Outreach',
+    dates: 'Aug 2023 – Present',
+    points: [
+      'Design and manage the team website, mentor other teams, and create outreach content such as videos to promote STEM.',
+      'Participate in events that showcase the robot and support community interest in robotics.',
+    ],
+  },
+  {
+    org: 'FTC Team 31000, VANTA',
+    role: 'Build and Mechanical Team',
+    dates: '2025 – 2026',
+    points: [
+      'Assisted with assembly, mechanical design, and subsystem integration.',
+      'Supported testing and iterative improvements in mechanical systems.',
+    ],
+  },
+  {
+    org: 'FTC Team 22012, Loose Screws',
+    role: 'Assistant Design and CAD',
+    dates: 'Aug 2022 – May 2023',
+    points: [
+      'Assisted with designing and creating 3D models, using CAD software to develop and refine robot components for competition.',
+    ],
+  },
+  {
+    org: 'Bright Minds Inc.',
+    role: 'Treasurer and CFO',
+    dates: 'Aug 2024 – Present',
+    points: [
+      'Manage the nonprofit finances and oversee STEM outreach events for underserved youth, with hands-on experiments and engineering projects.',
+      'Manage the website, operations, and STEM outreach. The programs reach 400 youth in person and 10,000 online.',
+    ],
+  },
+  {
+    org: 'Science Olympiad',
+    role: 'Co-Captain',
+    dates: 'Aug 2022 – Present',
+    points: [
+      'Prepare with teammates for engineering, problem-solving, and knowledge events.',
+      'Assist with planning competitions, managing finances, and organizing activities.',
+      'The team earned 1st Place at the Orlando Regional in 2024–2025.',
+    ],
+  },
+  {
+    org: 'National Honor Society',
+    role: 'Vice President',
+    dates: 'Aug 2024 – Present',
+    points: [
+      'Lead community service projects, organize events, and guide peers in volunteer and leadership opportunities.',
     ],
   },
 ]
 
-export const education = {
-  school: 'Georgia Institute of Technology',
-  degree: 'B.S. Mechanical Engineering',
-  gpa: '3.61/4.00',
-  expected: 'May 2029',
-  minors: 'Intended minors: Robotics and Computer Science (Intelligence thread)',
-  coursework: [
-    'Linear Algebra',
-    'Calculus I–II',
-    'Physics',
-    'Statics',
-    'Engineering Materials',
-    'Engineering Graphics',
-  ],
-}
+export const education = [
+  {
+    school: 'Georgia Institute of Technology',
+    degree: 'B.S. Mechanical Engineering',
+    detail: 'GPA 3.61/4.00. Expected May 2029. Planning to minor in Robotics and AI/ML.',
+    coursework: [
+      'Linear Algebra',
+      'Calculus I–II',
+      'Physics',
+      'Statics',
+      'Engineering Materials',
+      'Engineering Graphics',
+    ],
+  },
+  {
+    school: 'Valencia College',
+    degree: 'Associate in Arts',
+    detail: 'Issued May 2026.',
+    coursework: [],
+  },
+  {
+    school: 'University of Florida',
+    degree: 'Dual enrollment',
+    detail: '2025. EEL3872, Artificial Intelligence Fundamentals.',
+    coursework: [],
+  },
+  {
+    school: 'Orlando Science High School',
+    degree: 'Class of 2026',
+    detail: 'Valedictorian. GPA 4.0 unweighted, 5.385 weighted.',
+    coursework: [
+      'AP Biology',
+      'AP Calculus AB',
+      'AP Chemistry',
+      'AP Computer Science A',
+      'AP Computer Science Principles',
+      'AP Environmental Science',
+      'AP Government',
+      'AP Language',
+      'AP Macroeconomics',
+      'AP Physics 1',
+      'AP Precalculus',
+      'AP Seminar',
+      'AP United States History',
+      'AP World History',
+    ],
+  },
+]
+
+export const certifications = [
+  'Associate in Arts, Valencia College, May 2026',
+  'Autodesk Certified User, Certiport, February 2025',
+  'Mastercard Cybersecurity Job Simulation, Forage, May 2025',
+]
 
 export const skills = [
   {
@@ -282,11 +416,11 @@ export const skills = [
   },
   {
     group: 'Programming',
-    items: ['Python', 'C++', 'C', 'MATLAB', 'Java', 'R', 'JavaScript'],
+    items: ['Python', 'C++', 'C', 'MATLAB', 'Java', 'R', 'JavaScript', 'HTML'],
   },
   {
     group: 'ML and data',
-    items: ['TensorFlow', 'CNN', 'LSTM', 'Signal processing', 'Predictive modeling', 'Data pipelines'],
+    items: ['TensorFlow', 'CNN', 'LSTM', 'Neural networks', 'Supervised learning', 'Signal processing', 'Predictive modeling', 'Data pipelines'],
   },
   {
     group: 'Frameworks and tools',
@@ -295,7 +429,65 @@ export const skills = [
 ]
 
 export const awards = [
+  '2026 United States Presidential Scholars Candidate',
+  'Valedictorian, Orlando Science High School',
+  'National Merit Semifinalist',
+  'AP Scholar with Distinction',
+  'College Board National Recognition Award',
+  'ACT 36',
+  'SAT 1540',
+  'PSAT 1500, 224 index',
   'FTC World Championship qualification (team)',
-  '1st Place Control Award (team)',
+  '1st Place Control Award, FTC, 2024 (team)',
+  '1st Place Motivate Award, FTC, 2025 (team)',
+  'FTC Inspire Award and Design Award (team)',
+  'FTC Winning Alliance, 2023 and 2025 (team)',
   '3rd Place Inspire Award, State (team)',
+  'Science Olympiad, 1st Place team, Orlando Regional, 2025',
+  'Science Olympiad, 6th Place, Georgia Tech Invitational',
+  'Science Olympiad, top 6, Rickards National Invitational',
+  'Math Kangaroo, 2nd Place Florida and 48th National, 2025',
+  'Math Kangaroo, 5th Place Florida and 55th National, 2024',
+  'National History Day, regional 2nd Place twice, state qualifier twice',
+  'Rotary Club Essay Contest Winner',
+  'Duke TIP Selectee',
 ]
+
+export const volunteer = [
+  {
+    org: 'Orlando Science Center',
+    role: 'Youth Camp Volunteer',
+    dates: 'Jun 2024 – Jul 2024',
+    detail: 'Instructor and teacher’s assistant for STEM activities with K–6 students. About 130 hours.',
+  },
+  {
+    org: 'Orlando Science Schools',
+    role: 'Youth Summer Camp Volunteer',
+    dates: 'Jun 2023 – Jul 2023',
+    detail: 'Guided K–6 students in math, engineering, and robotics. About 75 hours.',
+  },
+  {
+    org: 'FIRST',
+    role: 'Outreach Volunteer',
+    dates: 'Aug 2022 – Present',
+    detail: 'Help organize STEM outreach, mentor younger students, and support robot demonstrations at community events.',
+  },
+  {
+    org: 'National Honor Society',
+    role: 'Student Volunteer',
+    dates: '2023 – Present',
+    detail: 'Participate in and lead community service, including charitable events. 50+ hours.',
+  },
+  {
+    org: 'Second Harvest Food Bank of Central Florida',
+    role: 'Volunteer',
+    dates: 'May 2018 – Jun 2018',
+    detail: 'Sorted, packed, and distributed food. About 15 hours.',
+  },
+]
+
+export const publication = {
+  title: 'Move Like Us! The Science of Robot Muscles: For Young Robotics Enthusiasts',
+  detail: '2025. Authored, edited, and self-published.',
+  progress: 'CSR-X manuscript on biologically inspired self-healing neural networks, in progress.',
+}

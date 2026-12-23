@@ -3,12 +3,15 @@ import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import {
   about,
   awards,
+  certifications,
   education,
   experience,
   filters,
   projects,
+  publication,
   site,
   skills,
+  volunteer,
 } from './content.js'
 
 function asset(path) {
@@ -25,7 +28,7 @@ function Layout({ children }) {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme')
     if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    return 'dark'
   })
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -53,6 +56,9 @@ function Layout({ children }) {
           Menu
         </button>
         <nav id="site-nav" className={menuOpen ? 'nav open' : 'nav'} aria-label="Primary">
+          <NavLink to="/" end onClick={() => setMenuOpen(false)}>
+            About
+          </NavLink>
           <NavLink to="/projects" onClick={() => setMenuOpen(false)}>
             Projects
           </NavLink>
@@ -61,9 +67,6 @@ function Layout({ children }) {
           </NavLink>
           <NavLink to="/education" onClick={() => setMenuOpen(false)}>
             Education
-          </NavLink>
-          <NavLink to="/about" onClick={() => setMenuOpen(false)}>
-            About
           </NavLink>
           <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
             Contact
@@ -144,9 +147,7 @@ function ProjectCard({ project }) {
       <Link to={`/projects/${project.slug}`}>
         {project.cardImage ? (
           <img src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
-        ) : (
-          <div className="card-fallback" aria-hidden="true" />
-        )}
+        ) : null}
         <div className="card-body">
           <h2>{project.title}</h2>
           <p className="meta">{project.meta}</p>
@@ -164,16 +165,22 @@ function HomePage() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Georgia Tech · Mechanical Engineering</p>
-        <h1>{site.name}</h1>
-        <p className="lede">{site.headline}</p>
-        <div className="actions">
-          <Link className="button" to="/projects">
-            Projects
-          </Link>
-          <Link className="button secondary" to="/contact">
-            Contact
-          </Link>
+        <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
+        <div>
+          <p className="eyebrow">About</p>
+          <h1>{site.name}</h1>
+          <p className="lede">{site.headline}</p>
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <div className="actions">
+            <Link className="button" to="/projects">
+              Projects
+            </Link>
+            <Link className="button secondary" to="/contact">
+              Contact
+            </Link>
+          </div>
         </div>
       </section>
       <section>
@@ -350,16 +357,28 @@ function EducationPage() {
   return (
     <>
       <h1>Education and Skills</h1>
+      {education.map((item) => (
+        <section key={item.school}>
+          <h2>{item.school}</h2>
+          <p>{item.degree}</p>
+          <p>{item.detail}</p>
+          {item.coursework.length ? (
+            <>
+              <h3>Coursework</h3>
+              <ul className="plain-list">
+                {item.coursework.map((course) => (
+                  <li key={course}>{course}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+      ))}
       <section>
-        <h2>{education.school}</h2>
-        <p>
-          {education.degree}. GPA {education.gpa}. Expected {education.expected}.
-        </p>
-        <p>{education.minors}.</p>
-        <h3>Coursework</h3>
+        <h2>Certifications</h2>
         <ul className="plain-list">
-          {education.coursework.map((course) => (
-            <li key={course}>{course}</li>
+          {certifications.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </section>
@@ -375,7 +394,7 @@ function EducationPage() {
         </div>
       </section>
       <section>
-        <h2>Team awards</h2>
+        <h2>Awards</h2>
         <ul className="plain-list">
           {awards.map((award) => (
             <li key={award}>{award}</li>
@@ -390,19 +409,44 @@ function AboutPage() {
   usePageTitle(`About | ${site.name}`)
   return (
     <>
-      <h1>About</h1>
-      {about.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
-      <p>{about.connect}</p>
-      <ul className="contact-list">
-        <li>
-          <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
-        </li>
-        <li>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </li>
-      </ul>
+      <section className="hero compact">
+        <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
+        <div>
+          <h1>About</h1>
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p>{about.connect}</p>
+        </div>
+      </section>
+      <section>
+        <h2>Languages</h2>
+        <ul className="plain-list">
+          {about.languages.map((language) => (
+            <li key={language}>{language}</li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Publication</h2>
+        <p>
+          {publication.title}. {publication.detail}
+        </p>
+        <p>{publication.progress}</p>
+      </section>
+      <section>
+        <h2>Volunteer</h2>
+        <ol className="timeline">
+          {volunteer.map((item) => (
+            <li key={`${item.org}-${item.role}`}>
+              <p className="meta">{item.dates}</p>
+              <h3>{item.org}</h3>
+              <p className="role">{item.role}</p>
+              <p>{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </>
   )
 }
