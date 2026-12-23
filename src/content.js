@@ -10,7 +10,7 @@ export const site = {
   githubLabel: 'github.com/DaniSid8002',
   photo: 'images/portrait.jpg',
   photoAlt: 'Portrait of Daniyal Siddiquie',
-  featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
+  featured: ['fatigue-cycle-counting', 'scotch-yoke', 'ftc-robotics'],
 }
 
 export const about = {
