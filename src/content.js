@@ -11,6 +11,12 @@ export const site = {
   photo: 'images/portrait.jpg',
   photoAlt: 'Portrait of Daniyal Siddiquie',
   featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
+  now: [
+    { label: 'Georgia Tech', value: 'B.S. Mechanical Engineering' },
+    { label: 'Yellow Jacket Space Program', value: 'Avionics hardware' },
+    { label: 'HyTech Racing', value: 'Mechanical design' },
+    { label: 'ASME', value: 'Member' },
+  ],
 }
 
 export const about = {
@@ -382,30 +388,94 @@ basic.forever(function () {
   },
   {
     slug: 'fatigue-cycle-counting',
-    title: 'Fatigue Cycle Counting',
-    meta: 'UCF Mechanics of Materials Research Group, 2026',
+    title: 'Cycle Counting Modeling Tool',
+    meta: 'Fatigue Fracture, with Drew Takeda, 2026',
     filters: ['software'],
+    cardImage: {
+      src: 'images/cycle-counting-tool.png',
+      alt: 'Cycle Counting Modeling Tool page on Fatigue Fracture',
+    },
+    coverImage: {
+      src: 'images/cycle-counting-tool-full.png',
+      alt: 'Full Cycle Counting Modeling Tool page, including methods, output options, and credits',
+    },
+    coverContain: true,
     summary:
-      'With Ali P. Gordon, I worked on a Python script that counts fatigue cycles in time-series load data with the Hayes range-pair method.',
-    role: 'I am listed as an author with Ali P. Gordon. The script reads a CSV of time and signal values, finds turning points, and counts half cycles and full cycles.',
+      'I co-created a cycle counting tool with Drew Takeda. It turns a messy stress or strain history into counted cycles, then shows the result as a histogram.',
+    problem:
+      'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
+    role: 'Drew Takeda of the University of Central Florida and I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote a Hayes range-pair script with Ali P. Gordon.',
     process: [
-      'The script follows a Hayes range-pair count in the style of ASTM E1049.',
-      'It writes the counted cycles, with range and mean, to a CSV file and can plot the signal and a histogram of cycle ranges.',
-      'The source is in a private GitHub repository. The notes in that file list me and Ali P. Gordon as authors.',
+      'Cycle counting turns a time history of stress or strain into discrete cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
+      'A fatigue life estimate usually follows four steps: acquire the load history, count the cycles, calculate damage for those cycles, and sum the damage.',
+      'The tool takes a stress or strain history and a counting method, then returns a histogram of the counted results.',
+      'An input file has two columns. Column 1 is time or a sample index. It keeps the readings in order and can be used for plots. The count itself needs the sequence, not even time spacing. Column 2 is the load history, such as stress, strain, force, or displacement, in consistent units such as MPa, N, or mm.',
+      'The methods on the tool are 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, overall range, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
+      'Output options include a scatter plot, a 2D histogram, a colormap, a 3D histogram, and a CSV.',
+    ],
+    result:
+      'The published tool is at fatigue-fracture.com/cycle-counting. Example histories for an ankle load and a sawtooth load can be downloaded from that page.',
+    links: [
+      { href: 'https://fatigue-fracture.com/cycle-counting/', label: 'Open the cycle counting tool' },
+      { href: 'https://fatigue-fracture.com/public-file-view/file/Ankle.csv', label: 'Example input file 1' },
+      { href: 'https://fatigue-fracture.com/public-file-view/file/Sawtooth.csv', label: 'Example input file 2' },
     ],
     program: {
-      title: 'What the script does',
+      title: 'Hayes script',
       intro:
-        'Fatigue life depends on how large the load swings are, not only on the peak load. This command-line script turns a recorded signal into the cycles those swings represent.',
+        'Separate from the web tool, I wrote a command-line Hayes range-pair counter with Ali P. Gordon. Fatigue life depends on the size of the load swings, not only on the peak load.',
       points: [
         'It reads a CSV with time and signal columns. If those names are missing, it uses the first two columns.',
         'Repeated equal samples are dropped, then peaks and valleys are kept as turning points. The first and last samples stay in that list.',
         'The Hayes count walks those turning points on a stack. When a later range is at least as large as the range before it, the earlier range is counted as a cycle, with its range, mean, and whether it is a half cycle or a full cycle.',
         'Any ranges left on the stack at the end are written out as half cycles.',
         'The results go to a CSV with range, mean, count, and the start and end sample of each cycle. An optional plot marks the turning points on the signal and draws a histogram of the cycle ranges.',
-        'At the end it prints how many samples it read, how many cycles it counted, and how long the run took.',
+        'The source stays in a private repository. The notes in that file list me and Ali P. Gordon as authors.',
       ],
     },
+    images: [],
+  },
+  {
+    slug: 'vanta-blackbook',
+    title: 'VANTA Robotics Blackbook',
+    meta: 'FTC Team 31000, 2025 to 2026',
+    filters: ['team'],
+    cardImage: {
+      src: 'images/blackbook-home.png',
+      alt: 'VANTA Robotics Blackbook handbook homepage',
+    },
+    coverContain: true,
+    summary:
+      'I worked on the VANTA Robotics Blackbook, a handbook for students starting community FTC teams. It covers team management, funding, and how a team stays together after the first season.',
+    role: 'I worked on the Blackbook with FTC Team 31000, VANTA Robotics. The published guide is the team’s rookie handbook for community teams.',
+    process: [
+      'The handbook is written for students who want to form a community team and do not yet have a structure for it.',
+      'It covers founding a team, leadership and subteams, engineering process, meetings, finance, mentors, sponsors, outreach, and competition awards.',
+      'Later sections cover succession, alumni, funding over several years, and the reasons community teams fail, including leadership turnover, unstable funding, burnout, and thin documentation.',
+      'The site also includes templates for a budget, a meeting agenda, outreach tracking, sponsor email, judging prep, and risk assessment.',
+    ],
+    result:
+      'The handbook is published at blackbook.team31000.org. The team repository is github.com/Vanta-Robotics/blackbook, and that repository is not publicly visible.',
+    links: [{ href: 'https://blackbook.team31000.org/', label: 'Open the Blackbook' }],
+    images: [],
+  },
+  {
+    slug: 'internship-finder',
+    title: 'Internship Finder',
+    meta: 'Personal software project',
+    filters: ['software'],
+    summary:
+      'I built a Python finder for Summer 2027 mechanical engineering internships in the United States. It reads public internship lists and employer job boards, then ranks postings against a mechanical engineering profile.',
+    role: 'I built the search, the ranking, the results page, and the daily report.',
+    process: [
+      'The script reads public GitHub internship lists and public Greenhouse, Lever, Ashby, and Workday job-board APIs.',
+      'List A keeps Summer 2027 mechanical engineering internships. List B keeps near matches and records why each one missed List A.',
+      'Closed postings and confirmed dead links are dropped. Duplicate postings are merged. Postings already marked applied are skipped on later runs.',
+      'A local results page lists the latest report, with location, pay, qualifications, and the apply link. It can filter by role, place cities on a map, and score a resume against the posting text on the same computer.',
+      'A daily GitHub Actions run can write the report and email the List A postings.',
+    ],
+    result:
+      'The repository stays private because it stores the search profile, the application record, and the daily results.',
     images: [],
   },
 ]
@@ -549,6 +619,7 @@ export const education = [
     school: 'Georgia Institute of Technology',
     degree: 'B.S. Mechanical Engineering',
     dates: 'Aug 2026 – Present',
+    current: true,
     facts: [
       { label: 'GPA', value: '3.61 / 4.00' },
       { label: 'Expected graduation', value: 'May 2029' },
@@ -817,7 +888,14 @@ export const githubRepos = [
     slug: 'fatigue-cycle-counting',
     language: 'Python',
     detail:
-      'Command-line Hayes range-pair counter for fatigue data. It reads a time-series CSV, finds turning points, and writes each cycle’s range and mean, with optional plots.',
+      'Hayes range-pair counter for fatigue data. It reads a time-series CSV, finds turning points, and writes each cycle’s range and mean. The public cycle counting tool, built with Drew Takeda, is on Fatigue Fracture.',
+  },
+  {
+    name: 'jobsearch',
+    slug: 'internship-finder',
+    language: 'Python',
+    detail:
+      'Daily finder for Summer 2027 mechanical engineering internships. It reads public lists and employer job boards, ranks postings for a mechanical engineering profile, and shows the latest report on a local results page.',
   },
   {
     name: 'TornadoDetectionAIModel',
