@@ -398,7 +398,7 @@ basic.forever(function () {
       'I co-created a cycle counting tool with Drew Takeda. It turns a messy stress or strain history into counted cycles, then shows the result as a histogram.',
     problem:
       'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
-    role: 'Drew Takeda of the University of Central Florida and I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote a Hayes range-pair script with Ali P. Gordon.',
+    role: 'Drew Takeda of the University of Central Florida and I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote Python cycle-counting scripts with Ali P. Gordon. Those scripts are in a public GitHub repository.',
     process: [
       'Cycle counting turns a time history of stress or strain into discrete cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
       'A fatigue life estimate usually follows four steps: acquire the load history, count the cycles, calculate damage for those cycles, and sum the damage.',
@@ -408,23 +408,25 @@ basic.forever(function () {
       'Output options include a scatter plot, a 2D histogram, a colormap, a 3D histogram, and a CSV.',
     ],
     result:
-      'The published tool is at fatigue-fracture.com/cycle-counting. Example histories for an ankle load and a sawtooth load can be downloaded from that page.',
+      'The published tool is at fatigue-fracture.com/cycle-counting. Example histories for an ankle load and a sawtooth load can be downloaded from that page. The Python counting scripts are at github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch.',
     links: [
       { href: 'https://fatigue-fracture.com/cycle-counting/', label: 'Open the cycle counting tool' },
+      { href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch', label: 'Open the counting scripts on GitHub' },
       { href: 'https://fatigue-fracture.com/public-file-view/file/Ankle.csv', label: 'Example input file 1' },
       { href: 'https://fatigue-fracture.com/public-file-view/file/Sawtooth.csv', label: 'Example input file 2' },
     ],
     program: {
-      title: 'Hayes script',
+      title: 'Python counting scripts',
       intro:
-        'Separate from the web tool, I wrote a command-line Hayes range-pair counter with Ali P. Gordon. Fatigue life depends on the size of the load swings, not only on the peak load.',
+        'Separate from the web tool, I wrote Python cycle-counting scripts with Ali P. Gordon. Each script takes a time history and returns counted cycles. Fatigue life depends on the size of the load swings, not only on the peak load.',
       points: [
-        'It reads a CSV with time and signal columns. If those names are missing, it uses the first two columns.',
-        'Repeated equal samples are dropped, then peaks and valleys are kept as turning points. The first and last samples stay in that list.',
-        'The Hayes count walks those turning points on a stack. When a later range is at least as large as the range before it, the earlier range is counted as a cycle, with its range, mean, and whether it is a half cycle or a full cycle.',
-        'Any ranges left on the stack at the end are written out as half cycles.',
-        'The results go to a CSV with range, mean, count, and the start and end sample of each cycle. An optional plot marks the turning points on the signal and draws a histogram of the cycle ranges.',
-        'The source stays in a private repository. The notes in that file list me and Ali P. Gordon as authors.',
+        'The public repository includes scripts for 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
+        'Hayes, level-crossing, NRL, ordered overall range, racetrack, and range pair each have an earlier file and an updated file. The files with an author line list Daniyal Siddiquie and Ali P. Gordon.',
+        'A shared reader takes the first column as time or sample index and the second column as the signal. The count uses the order of the readings.',
+        'Most scripts drop repeated equal samples, then keep peaks and valleys as turning points. The first and last samples stay in that list.',
+        'Hayes and range pair walk those turning points on a stack and record each cycle’s range, mean, and whether it is a half cycle or a full cycle.',
+        'Level-crossing and fatigue-meter count upward crossings at each level and report a count for each level band.',
+        'Most runs can write a CSV with range, mean, count, and the start and end sample of each cycle. An optional plot marks the turning points on the signal and draws a histogram of the cycle ranges.',
       ],
     },
     images: [],
@@ -878,11 +880,12 @@ export const githubRepos = [
       'MakeCode micro:bit program for Science Olympiad Robot Tour. Button A starts the motors, then a timer drives straight, stops, and turns right while the LED display shows the current step.',
   },
   {
-    name: 'CycleCounting',
+    name: 'CycleCountingResearch',
     slug: 'fatigue-cycle-counting',
+    href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch',
     language: 'Python',
     detail:
-      'Hayes range-pair counter for fatigue data. It reads a time-series CSV, finds turning points, and writes each cycle’s range and mean. The public cycle counting tool, built with Drew Takeda, is on Fatigue Fracture.',
+      'Python cycle-counting scripts written with Ali P. Gordon. Each script reads a time history, counts cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
   },
   {
     name: 'jobsearch',
