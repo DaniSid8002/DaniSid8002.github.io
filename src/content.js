@@ -1,0 +1,291 @@
+export const site = {
+  name: 'Daniyal Siddiquie',
+  headline: 'Mechanical Engineering student at Georgia Tech.',
+  location: 'Atlanta, GA',
+  email: 'dsiddiquie6@gatech.edu',
+  linkedin: 'https://www.linkedin.com/in/daniyal-siddiquie-760a392a9',
+  linkedinLabel: 'linkedin.com/in/daniyal-siddiquie-760a392a9',
+  featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
+}
+
+export const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'cad', label: 'CAD/Mechanical' },
+  { id: 'electronics', label: 'Electronics' },
+  { id: 'software', label: 'Software/AI' },
+  { id: 'team', label: 'Team' },
+]
+
+export const projects = [
+  {
+    slug: 'scotch-yoke',
+    title: 'Scotch Yoke Mechanism',
+    meta: 'ME 1670 individual project, Fall 2026',
+    filters: ['cad'],
+    cardImage: {
+      src: 'images/scotch-yoke-assembled.jpg',
+      alt: 'Assembled SLS nylon Scotch yoke mechanism on a wood table',
+    },
+    summary:
+      'I designed a three-part Scotch yoke in SolidWorks, printed it in SLS nylon, and checked the printed parts against the CAD model with dial calipers.',
+    problem: 'Turn continuous rotation into reciprocating linear motion with few parts.',
+    role: 'This was my individual project. I sketched the concepts, modeled the three parts in SolidWorks, set the SLS nylon design rules, printed the parts, and measured them.',
+    process: [
+      'I started with three concept sketches, then mapped each function to a part. The crank wheel takes rotary input, an off-center pin drives the slot, and two upright brackets limit the yoke to one direction of travel.',
+      'I modeled the crank wheel, slot yoke, and base plate in SolidWorks. The SLS rules I used were 0.3 mm radial pivot clearance, 0.5 mm track clearance per side, 3 mm walls, 3.25 mm minimum holes and pockets, and 1.5 mm minimum features.',
+      'I made part drawings for the base plate, crank wheel, and slot yoke, plus an assembly drawing. Dimensions on the drawings are in inches.',
+    ],
+    result:
+      'All 11 features I measured with dial calipers were within 0.008 in of the CAD nominal.',
+    change:
+      'The drive pin printed 0.008 in undersize, which allowed play in the slot. The next version increases the nominal pin diameter to at least 0.210 in and improves the pivots.',
+    measurements: [
+      ['Base width', '2.56', '2.552', '-0.008'],
+      ['Base length', '2.95', '2.947', '-0.003'],
+      ['M3 hole diameter', '0.13', '0.124', '-0.006'],
+      ['Base slot width', '0.39', '0.384', '-0.006'],
+      ['Yoke height', '2.76', '2.752', '-0.008'],
+      ['Yoke arm-to-arm', '2.20', '2.193', '-0.007'],
+      ['Yoke thickness', '0.20', '0.201', '+0.001'],
+      ['Wheel diameter', '1.18', '1.174', '-0.006'],
+      ['Disk thickness', '0.12', '0.1205', '+0.0005'],
+      ['Drive pin diameter', '0.20', '0.192', '-0.008'],
+      ['Pin offset', '0.30', '0.299', '-0.001'],
+    ],
+    images: [
+      { src: 'images/scotch-yoke-concept-1.jpg', alt: 'Hand sketch of Scotch yoke concept 1', caption: 'Concept 1' },
+      { src: 'images/scotch-yoke-concept-2.jpg', alt: 'Hand sketch of Scotch yoke concept 2', caption: 'Concept 2' },
+      { src: 'images/scotch-yoke-concept-3.jpg', alt: 'Hand sketch of Scotch yoke concept 3', caption: 'Concept 3' },
+      { src: 'images/scotch-yoke-final-sketch.jpg', alt: 'Final design sketch of the Scotch yoke, with the crank wheel, drive pin, slotted yoke, and base plate labeled', caption: 'Final concept sketch' },
+      { src: 'images/scotch-yoke-function-tree.jpg', alt: 'Function tree mapping the crank wheel, drive pin, slotted yoke, base plate, and fasteners', caption: 'Function tree' },
+      { src: 'images/scotch-yoke-crank-cad.jpg', alt: 'SolidWorks model of the crank wheel with an offset drive pin', caption: 'Crank wheel' },
+      { src: 'images/scotch-yoke-slot-yoke-cad.jpg', alt: 'SolidWorks model of the slot yoke', caption: 'Slot yoke' },
+      { src: 'images/scotch-yoke-base-cad.jpg', alt: 'SolidWorks model of the base plate with two upright brackets', caption: 'Base plate' },
+      { src: 'images/scotch-yoke-cad-assembly.jpg', alt: 'CAD assembly of the Scotch yoke with a bill of materials', caption: 'CAD assembly' },
+      { src: 'images/scotch-yoke-base-drawing.jpg', alt: 'Dimensioned drawing of the base plate, dimensions in inches', caption: 'Base plate drawing' },
+      { src: 'images/scotch-yoke-crank-drawing.jpg', alt: 'Dimensioned drawing of the crank wheel, dimensions in inches', caption: 'Crank wheel drawing' },
+      { src: 'images/scotch-yoke-drawing.jpg', alt: 'Dimensioned drawing of the slot yoke, dimensions in inches', caption: 'Yoke drawing' },
+      { src: 'images/scotch-yoke-assembly-drawing.jpg', alt: 'Assembly drawing of the Scotch yoke with item balloons', caption: 'Assembly drawing' },
+      { src: 'images/scotch-yoke-printed-base.jpg', alt: 'SLS nylon base plate', caption: 'Printed base plate' },
+      { src: 'images/scotch-yoke-printed-crank.jpg', alt: 'SLS nylon crank wheel with drive pin', caption: 'Printed crank wheel' },
+      { src: 'images/scotch-yoke-printed-yoke.jpg', alt: 'SLS nylon slot yoke', caption: 'Printed yoke' },
+      { src: 'images/scotch-yoke-assembled.jpg', alt: 'Assembled SLS nylon Scotch yoke mechanism', caption: 'Assembled mechanism' },
+    ],
+  },
+  {
+    slug: 'ftc-robotics',
+    title: 'FTC Robotics',
+    meta: 'Teams 22012 and 31000, 2022 to 2026',
+    filters: ['cad', 'electronics', 'team'],
+    cardImage: {
+      src: 'images/ftc-decode-cad.jpg',
+      alt: 'Team CAD model of the Decode FTC robot',
+    },
+    summary:
+      'I worked on FTC teams 22012 and 31000 from 2022 to 2026. My role was mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming.',
+    role: 'My work was mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming. The drivetrain, virtual four-bar, and cycle-time change below are team results.',
+    process: [
+      'I modeled an early prototype of the paper airplane launching mechanism in Onshape.',
+      'At an Into the Deep meet, I repaired the broken hook and part of the outtake bucket before the next match.',
+      'A first team drivetrain model in Fusion 360 grew into a full robot with linear slides. The launcher study was modeled in Onshape.',
+    ],
+    result:
+      'Team results: the team qualified for the FTC World Championship, earned 1st Place Control Award, and earned 3rd Place Inspire Award at State. On the Into the Deep robot, the team drivetrain was a 14 x 14 in belted drivetrain with faster motors that raised top speed to about 70 in/s. The team intake and outtake used a coaxial virtual four-bar that rotates on two axes. A motor trade-off cut sample cycle time from 10 s to 7 s.',
+    images: [
+      { src: 'images/ftc-rookie-robot.jpg', alt: 'Rookie season FTC robot, team 22012', caption: 'Rookie season robot (team)' },
+      { src: 'images/ftc-into-the-deep-robot.jpg', alt: 'Into the Deep FTC robot on a workbench', caption: 'Into the Deep robot (team)' },
+      { src: 'images/ftc-decode-cad.jpg', alt: 'Team CAD model of the Decode robot', caption: 'Decode robot (team CAD)' },
+      { src: 'images/ftc-launcher-prototype.jpg', alt: 'Onshape model of an early paper airplane launcher prototype', caption: 'Launcher prototype (my CAD)' },
+      { src: 'images/ftc-launcher-study.jpg', alt: 'Onshape screenshot of the plane launcher study', caption: 'Launcher study (my CAD)' },
+      { src: 'images/ftc-into-the-deep-robot.jpg', alt: 'Repairing the FTC robot between matches', caption: 'Repairing the robot between matches' },
+      { src: 'images/ftc-cnc-side-plates.jpg', alt: 'CNC side plates on the Into the Deep robot, pocketed to save weight', caption: 'CNC side plates, pocketed to save weight' },
+      { src: 'images/ftc-four-bar-cad.jpg', alt: 'Team CAD of the virtual four-bar intake', caption: 'Virtual four-bar (team CAD)' },
+      { src: 'images/ftc-first-drivetrain.jpg', alt: 'Fusion 360 model of the first team drivetrain', caption: 'First drivetrain (team)' },
+      { src: 'images/ftc-state-robot-cad.jpg', alt: 'Team CAD model of the state robot', caption: 'State robot (team)' },
+    ],
+  },
+  {
+    slug: 'casio-sunglasses',
+    title: 'Casio-Inspired Sunglasses',
+    meta: 'ME 1670 five-person team project, Fall 2026',
+    filters: ['cad', 'team'],
+    cardImage: {
+      src: 'images/casio-product-views.jpg',
+      alt: 'Team renders of the sunglasses from the front, an angle, and the side',
+    },
+    notice:
+      'Student concept for ME 1670. Not affiliated with Casio.',
+    summary:
+      'Our five-person team designed a sunglasses prototype styled after the Casio F91W watch, with a matching case and strap.',
+    role: 'My drawings are the case, strap, and strap adjuster, plus assembly and exploded views. I also contributed to surface modeling, rendering, and GD&T.',
+    process: [
+      'I detailed the case, strap, and strap adjuster with dimensioned SolidWorks drawings, including section and detail views.',
+      'I produced assembly and exploded-view drawings of the sunglasses and two case designs.',
+    ],
+    images: [
+      { src: 'images/casio-product-views.jpg', alt: 'Team render showing front, angled, and side views of the sunglasses', caption: 'Product views (team render)' },
+      { src: 'images/casio-mannequin.jpg', alt: 'Team render of the sunglasses on a mannequin', caption: 'On mannequin (team render)' },
+      { src: 'images/casio-case-render.jpg', alt: 'Team render of the closed and open sunglasses case', caption: 'Case (team render)' },
+      { src: 'images/casio-exploded-assembly.jpg', alt: 'Exploded assembly drawing of the sunglasses', caption: 'Exploded assembly (my drawing)' },
+      { src: 'images/casio-assembly-drawing.jpg', alt: 'Assembly drawing of the sunglasses with default configuration views', caption: 'Assembly (my drawing)' },
+      { src: 'images/casio-case-top-drawing.jpg', alt: 'Dimensioned drawing of the sunglass case top', caption: 'Case top (my drawing)' },
+      { src: 'images/casio-case-bottom-drawing.jpg', alt: 'Dimensioned drawing of the sunglass case bottom', caption: 'Case bottom (my drawing)' },
+      { src: 'images/casio-case-exploded.jpg', alt: 'Exploded view drawing of the sunglass case', caption: 'Case exploded (my drawing)' },
+      { src: 'images/casio-strap-drawing.jpg', alt: 'Dimensioned drawing of the sunglass strap', caption: 'Strap (my drawing)' },
+      { src: 'images/casio-strap-adjuster-drawing.jpg', alt: 'Dimensioned drawing of the strap adjuster', caption: 'Strap adjuster (my drawing)' },
+    ],
+  },
+  {
+    slug: 'tornado-detection',
+    title: 'Tornado Detection AI',
+    meta: '2024 to 2026, in development',
+    filters: ['software'],
+    summary:
+      'I am developing a tornado detection system that applies hybrid CNN and LSTM models to more than 100 GB of NEXRAD Level II radar data.',
+    role: 'I am building the models and a Python Streamlit dashboard that shows live telemetry from real-time data pipelines.',
+    process: [
+      'The system uses hybrid CNN and LSTM models on NEXRAD Level II radar data.',
+      'I built real-time data pipelines and interactive dashboards in Python and Streamlit to visualize live telemetry.',
+    ],
+    result: 'Status: in development. No measured accuracy is listed here.',
+    images: [],
+  },
+  {
+    slug: 'orp-sensor',
+    title: 'ORP Salt Concentration Sensor',
+    meta: '2024 to 2025',
+    filters: ['electronics'],
+    cardImage: {
+      src: 'images/orp-probe-circuit.jpg',
+      alt: 'ORP probe, Arduino, breadboard, and calibration cups on a table',
+    },
+    summary:
+      'I built a custom oxidation-reduction potential galvanic cell and used an Arduino UNO to estimate NaCl concentration from 0 to 5,000 ppm.',
+    role: 'I worked on the probe, wiring, code, and calibration against standard solutions, using a fourth-order polynomial fit. I also authored a 32-page engineering design log.',
+    process: [
+      'The probe is a galvanic cell with copper and silver wire and a CuSO4 salt bridge.',
+      'The signal chain is the galvanic cell, then Arduino 10-bit analog input, voltage, the polynomial model, ppm, and an LED range.',
+      'I calibrated the sensor against 11 NaCl standards from 0 to 5,000 ppm in 500 ppm steps.',
+      'The Arduino triggers concentration-threshold LED indicators and real-time telemetry.',
+    ],
+    result:
+      'The conversion model is p = -273086214v^4 + 216825407v^3 - 63372769v^2 + 8135828v - 388707, where v is volts and p is ppm NaCl. It is valid only within the calibrated range of 0.166 to 0.240 V.',
+    images: [
+      { src: 'images/orp-probe-circuit.jpg', alt: 'Probe and circuit for the ORP salt sensor', caption: 'Probe and circuit' },
+      { src: 'images/orp-calibration-chart.jpg', alt: 'Calibration chart of NaCl concentration in ppm against voltage', caption: 'Measured calibration data' },
+    ],
+  },
+  {
+    slug: 'force-mass-sensor',
+    title: 'Force and Mass Sensing Device',
+    meta: 'Science Olympiad Detector Building, 2023 to 2024',
+    filters: ['electronics'],
+    cardImage: {
+      src: 'images/force-sensor-setup.jpg',
+      alt: 'Force-sensitive resistor, breadboard, and Arduino wired together',
+    },
+    summary:
+      'I built a force-sensing device that measured voltage and mass from 50 g to 1 kg in real time.',
+    role: 'I built the sensor fixture, voltage divider, and Arduino circuit around a force-sensitive resistor, and wrote the readout code with threshold LEDs.',
+    process: [
+      'The device uses a force-sensitive resistor, a voltage divider, and an analog-to-digital converter to digitize the sensor signal.',
+      'The microcontroller reads the voltage and reports mass from 50 g to 1 kg.',
+    ],
+    images: [
+      { src: 'images/force-sensor-setup.jpg', alt: 'Sensor, breadboard, and Arduino for the force and mass device', caption: 'Sensor, breadboard and Arduino' },
+    ],
+  },
+]
+
+export const experience = [
+  {
+    org: 'Yellow Jacket Space Program',
+    role: 'Avionics Hardware Engineer',
+    dates: 'Sep 2026 – Present',
+    points: [
+      'Designing an STM32-based rapid-test PCB in Altium Designer as an avionics onboarding project.',
+      'Training in the design, layout, and testing of multi-layer PCBs in Altium Designer for liquid rocket flight avionics.',
+    ],
+  },
+  {
+    org: 'Georgia Tech HyTech Racing',
+    role: 'Mechanical Team Engineer',
+    dates: 'Sep 2026 – Present',
+    points: [
+      'Training in the design, analysis, and fabrication of mechanical components and assemblies for a Formula SAE electric race car using CATIA and Ansys.',
+    ],
+  },
+  {
+    org: 'UCF Mechanics of Materials Research Group',
+    role: 'Undergraduate Researcher',
+    dates: 'Sep 2025 – Jul 2026',
+    points: [
+      'Cut structural perturbation analysis runtime by 25% by developing signal processing pipelines in Python, R, and MATLAB.',
+      'Mapped failure modes and evaluated structural reliability under thermal and stress loads by executing 100+ finite-element simulations.',
+      'Researched vibration, fatigue life, and structural performance of hypersonic components under PhD mentorship.',
+    ],
+  },
+  {
+    org: 'CSR-X International Summer Research Program',
+    role: 'AI/ML Research Intern',
+    dates: 'Jun 2025 – Dec 2025',
+    points: [
+      'Evaluated neural network resilience across 50+ structural and data perturbation scenarios by designing Python experimental frameworks.',
+      'Investigated biologically inspired self-healing neural networks for adaptive learning and redundancy in autonomous systems.',
+    ],
+  },
+  {
+    org: 'FTC Robotics',
+    role: 'Mechanical and Hardware Designer',
+    dates: 'Sep 2022 – May 2026',
+    points: [
+      'Mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming.',
+      'The team qualified for the FTC World Championship and earned 1st Place Control Award and 3rd Place Inspire Award at State.',
+    ],
+  },
+]
+
+export const education = {
+  school: 'Georgia Institute of Technology',
+  degree: 'B.S. Mechanical Engineering',
+  gpa: '3.61/4.00',
+  expected: 'May 2029',
+  minors: 'Intended minors: Robotics and Computer Science (Intelligence thread)',
+  coursework: [
+    'Linear Algebra',
+    'Calculus I–II',
+    'Physics',
+    'Statics',
+    'Engineering Materials',
+    'Engineering Graphics',
+  ],
+}
+
+export const skills = [
+  {
+    group: 'CAD and simulation',
+    items: ['SolidWorks', 'CATIA', 'Fusion 360', 'AutoCAD', 'Onshape', 'Ansys', 'SolidWorks Simulation', 'FEA', 'GD&T', 'Surface modeling'],
+  },
+  {
+    group: 'Electronics and prototyping',
+    items: ['Altium Designer', 'PCB layout', 'STM32', 'Arduino', '3D printing (SLS)'],
+  },
+  {
+    group: 'Programming',
+    items: ['Python', 'C++', 'C', 'MATLAB', 'Java', 'R', 'JavaScript'],
+  },
+  {
+    group: 'ML and data',
+    items: ['TensorFlow', 'CNN', 'LSTM', 'Signal processing', 'Predictive modeling', 'Data pipelines'],
+  },
+  {
+    group: 'Frameworks and tools',
+    items: ['React.js', 'Node.js', 'Streamlit', 'Git'],
+  },
+]
+
+export const awards = [
+  'FTC World Championship qualification (team)',
+  '1st Place Control Award (team)',
+  '3rd Place Inspire Award, State (team)',
+]
