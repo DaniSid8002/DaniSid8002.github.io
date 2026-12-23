@@ -455,32 +455,17 @@ function HomePage() {
   return (
     <>
       <section className="hero reveal">
-        <div className="hero-copy">
-          <p className="eyebrow">Mechanical engineering</p>
-          <h1>{site.name}</h1>
-          <p className="lede">{site.headline}</p>
-          <div className="actions">
-            <Link className="button" to="/projects">
-              Projects
-            </Link>
-            <Link className="button secondary" to="/contact">
-              Contact
-            </Link>
-          </div>
+        <p className="eyebrow">Mechanical engineering</p>
+        <h1>{site.name}</h1>
+        <p className="lede">{site.headline}</p>
+        <div className="actions">
+          <Link className="button" to="/projects">
+            Projects
+          </Link>
+          <Link className="button secondary" to="/contact">
+            Contact
+          </Link>
         </div>
-        <aside className="glass hero-now">
-          <img className="portrait" src={asset(site.photo)} alt={site.photoAlt} />
-          <p className="meta">{site.location}</p>
-          <h2>Now</h2>
-          <ul>
-            {site.now.map((item) => (
-              <li key={item.label}>
-                <span>{item.label}</span>
-                {item.value}
-              </li>
-            ))}
-          </ul>
-        </aside>
       </section>
       <section className="about-section">
         <h2 className="section-title reveal">About me</h2>
