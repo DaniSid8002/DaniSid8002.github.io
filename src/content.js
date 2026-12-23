@@ -1,6 +1,6 @@
 export const site = {
   name: 'Daniyal Siddiquie',
-  headline: 'B.S in Mechanical Engineering @ Georgia Tech',
+  headline: 'B.S. in Mechanical Engineering @ Georgia Tech',
   location: 'Atlanta, GA',
   email: 'dsiddiquie6@gatech.edu',
   personalEmail: 'dani.siddiquie@gmail.com',
@@ -21,7 +21,7 @@ export const about = {
   facts: [
     { value: '3.61', label: 'GPA at Georgia Tech' },
     { value: '2029', label: 'Expected graduation' },
-    { value: '100+', label: 'Finite-element simulations' },
+    { value: '10+', label: 'Engineering projects' },
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
