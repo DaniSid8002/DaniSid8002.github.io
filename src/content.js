@@ -17,9 +17,9 @@ export const about = {
     'Passionate about building innovative technologies that create meaningful real world impact. Currently seeking research, technical, and collaborative opportunities to grow, learn, and contribute.',
   ],
   facts: [
-    { value: 'GT', label: 'Georgia Institute of Technology' },
-    { value: '3.61', label: 'GPA at Georgia Tech' },
     { value: '2029', label: 'Expected graduation' },
+    { value: 'Atlanta', label: 'Current location' },
+    { value: 'Robotics', label: 'Planned minor, with AI/ML' },
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',

@@ -381,46 +381,42 @@ function ProjectPage() {
     )
   }
 
+  const sections = [
+    project.problem ? { title: 'Problem', body: [project.problem] } : null,
+    project.role ? { title: 'My role', body: [project.role] } : null,
+    project.process ? { title: 'Process', body: project.process } : null,
+    project.result ? { title: 'Result', body: [project.result] } : null,
+    project.change ? { title: 'What I would change', body: [project.change] } : null,
+  ].filter(Boolean)
+
   return (
     <article className="project reveal">
-      <p className="eyebrow">{project.meta}</p>
-      <h1 className="page-title">{project.title}</h1>
-      {project.notice ? <p className="notice">{project.notice}</p> : null}
-      <p className="lede">{project.summary}</p>
-      {project.problem ? (
-        <section>
-          <h2>Problem</h2>
-          <p>{project.problem}</p>
-        </section>
+      <Link className="back-link" to="/projects">
+        Back to projects
+      </Link>
+      <header className="project-hero">
+        <p className="eyebrow">{project.meta}</p>
+        <h1>{project.title}</h1>
+        {project.notice ? <p className="notice">{project.notice}</p> : null}
+        <p className="lede">{project.summary}</p>
+      </header>
+      {project.cardImage ? (
+        <img className="project-cover" src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
       ) : null}
-      {project.role ? (
-        <section>
-          <h2>My role</h2>
-          <p>{project.role}</p>
-        </section>
-      ) : null}
-      {project.process ? (
-        <section>
-          <h2>Process</h2>
-          {project.process.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+      {sections.length ? (
+        <div className="project-sections">
+          {sections.map((section) => (
+            <section className="glass project-block" key={section.title}>
+              <h2>{section.title}</h2>
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
           ))}
-        </section>
-      ) : null}
-      {project.result ? (
-        <section>
-          <h2>Result</h2>
-          <p>{project.result}</p>
-        </section>
-      ) : null}
-      {project.change ? (
-        <section>
-          <h2>What I would change</h2>
-          <p>{project.change}</p>
-        </section>
+        </div>
       ) : null}
       {project.measurements ? (
-        <section>
+        <section className="glass project-block">
           <h2>Measurement table</h2>
           <div className="table-wrap">
             <table>
@@ -446,7 +442,7 @@ function ProjectPage() {
         </section>
       ) : null}
       {project.images.length ? (
-        <section>
+        <section className="project-gallery">
           <h2>Images</h2>
           <p className="hint">Select an image to zoom. Drawings are easier to read in the zoomed view.</p>
           <div className="gallery">
@@ -456,9 +452,6 @@ function ProjectPage() {
           </div>
         </section>
       ) : null}
-      <p>
-        <Link to="/projects">Back to projects</Link>
-      </p>
     </article>
   )
 }
@@ -491,26 +484,29 @@ function EducationPage() {
   return (
     <>
       <h1 className="page-title reveal">Education and Skills</h1>
-      {education.map((item) => (
-        <section className="reveal" key={item.school}>
-          <h2>{item.school}</h2>
-          <p>{item.degree}</p>
-          <p>{item.detail}</p>
-          {item.coursework.length ? (
-            <>
-              <h3>Coursework</h3>
-              <ul className="plain-list">
-                {item.coursework.map((course) => (
-                  <li key={course}>{course}</li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-        </section>
-      ))}
+      <p className="lede center reveal">{site.headline}</p>
+      <div className="edu-grid">
+        {education.map((item) => (
+          <section className="glass edu-card reveal" key={item.school}>
+            <h2>{item.school}</h2>
+            <p className="role">{item.degree}</p>
+            <p>{item.detail}</p>
+            {item.coursework.length ? (
+              <>
+                <h3>Coursework</h3>
+                <ul className="chip-list">
+                  {item.coursework.map((course) => (
+                    <li key={course}>{course}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </section>
+        ))}
+      </div>
       <section className="reveal">
         <h2>Certifications</h2>
-        <ul className="plain-list">
+        <ul className="chip-list cert-list">
           {certifications.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -522,14 +518,18 @@ function EducationPage() {
           {skills.map((group) => (
             <div key={group.group}>
               <h3>{group.group}</h3>
-              <p>{group.items.join(', ')}</p>
+              <ul className="chip-list">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
       </section>
       <section className="reveal">
         <h2>Awards</h2>
-        <ul className="plain-list">
+        <ul className="award-list">
           {awards.map((award) => (
             <li key={award}>{award}</li>
           ))}

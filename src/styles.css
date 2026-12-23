@@ -5,8 +5,8 @@
   --text: #f0f0f0;
   --muted: #a3a3a3;
   --line: rgba(255, 255, 255, 0.08);
-  --accent: #9d4edd;
-  --accent-glow: #7b2cbf;
+  --accent: #5aa7ff;
+  --accent-glow: #2f7fe0;
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
   line-height: 1.6;
   background: var(--bg);
@@ -20,8 +20,8 @@
   --text: #16121c;
   --muted: #5c5668;
   --line: rgba(22, 18, 28, 0.12);
-  --accent: #7b2cbf;
-  --accent-glow: #9d4edd;
+  --accent: #1d6fd8;
+  --accent-glow: #3d8bfd;
 }
 
 * {
@@ -116,7 +116,7 @@ button:focus-visible {
 
 .brand {
   color: #fff;
-  font-family: "MuseoModerno", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -196,10 +196,10 @@ h3,
 .page-title,
 .section-title,
 .fact-value {
-  font-family: "MuseoModerno", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   line-height: 1.1;
 }
 
@@ -274,7 +274,7 @@ h3,
   padding: 0.8rem 1.7rem;
   border: 1px solid #fff;
   color: #fff;
-  font-family: "MuseoModerno", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -325,7 +325,7 @@ h3,
 }
 
 .glass:hover {
-  border-color: rgba(157, 78, 221, 0.4);
+  border-color: rgba(90, 167, 255, 0.45);
 }
 
 .about-panel {
@@ -372,7 +372,7 @@ h3,
 
 .fact-value {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
   color: #fff;
 }
 
@@ -433,7 +433,7 @@ h3,
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(157, 78, 221, 0.45);
+  border-color: rgba(90, 167, 255, 0.5);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
@@ -557,7 +557,7 @@ main > section p,
 
 .image-button:hover {
   transform: translateY(-3px);
-  border-color: rgba(157, 78, 221, 0.45);
+  border-color: rgba(90, 167, 255, 0.5);
 }
 
 .image-button img {
@@ -668,7 +668,7 @@ td {
 
 .skill-grid > div:hover {
   transform: translateY(-4px);
-  border-color: rgba(157, 78, 221, 0.4);
+  border-color: rgba(90, 167, 255, 0.45);
 }
 
 .skill-grid h3 {
@@ -719,6 +719,133 @@ td {
   transform: none;
 }
 
+.back-link {
+  display: inline-flex;
+  margin: 1.2rem 0 1.4rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.project-hero h1 {
+  margin: 0.7rem 0 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  text-align: left;
+}
+
+.project-hero .lede {
+  max-width: 46rem;
+  margin-bottom: 0;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #111;
+}
+
+.project-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.project-block {
+  padding: 1.3rem 1.35rem 1.4rem;
+  border-radius: 12px;
+}
+
+.project-block h2 {
+  margin: 0 0 0.55rem;
+}
+
+.project-block p {
+  margin: 0.45rem 0 0;
+}
+
+.project-gallery {
+  margin-top: 2rem;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.6rem;
+  align-items: start;
+}
+
+.edu-card {
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 12px;
+  border-top: 3px solid var(--accent);
+}
+
+.edu-card h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.edu-card h3 {
+  margin: 1rem 0 0.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.edu-card p {
+  margin: 0.3rem 0;
+  color: var(--muted);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip-list li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  color: var(--text);
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cert-list {
+  margin-top: 0.8rem;
+}
+
+.award-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.2rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.award-list li {
+  border-left: 2px solid var(--accent);
+  padding: 0.15rem 0 0.15rem 0.8rem;
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .menu-button {
     display: inline-flex;
@@ -755,7 +882,10 @@ td {
   .about-grid,
   .card-grid,
   .gallery,
-  .skill-grid {
+  .skill-grid,
+  .edu-grid,
+  .project-sections,
+  .award-list {
     grid-template-columns: 1fr;
   }
 
