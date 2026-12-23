@@ -9,6 +9,7 @@ import {
   memberships,
   experience,
   filters,
+  githubRepos,
   projects,
   publication,
   site,
@@ -101,10 +102,24 @@ function Starfield() {
       }))
     }
 
+    const pointer = { x: -9999, y: -9999 }
+
+    function onPointer(event) {
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+    }
+
+    function onPointerLeave() {
+      pointer.x = -9999
+      pointer.y = -9999
+    }
+
     function draw() {
+      const light = document.documentElement.dataset.theme === 'light'
+      const ink = light ? '22, 32, 48' : '255, 255, 255'
       context.clearRect(0, 0, width, height)
       for (const star of stars) {
-        context.fillStyle = `rgba(255,255,255,${star.a})`
+        context.fillStyle = `rgba(${ink},${light ? star.a * 0.55 : star.a})`
         context.beginPath()
         context.arc(star.x, star.y, star.r, 0, Math.PI * 2)
         context.fill()
@@ -116,15 +131,34 @@ function Starfield() {
           }
         }
       }
+      if (!reduceMotion) {
+        for (let i = 0; i < stars.length; i += 1) {
+          const star = stars[i]
+          const dx = star.x - pointer.x
+          const dy = star.y - pointer.y
+          const distance = Math.hypot(dx, dy)
+          if (distance < 140) {
+            context.strokeStyle = `rgba(${ink},${(1 - distance / 140) * (light ? 0.18 : 0.28)})`
+            context.beginPath()
+            context.moveTo(pointer.x, pointer.y)
+            context.lineTo(star.x, star.y)
+            context.stroke()
+          }
+        }
+      }
       frame = window.requestAnimationFrame(draw)
     }
 
     resize()
     draw()
     window.addEventListener('resize', resize)
+    window.addEventListener('pointermove', onPointer)
+    window.addEventListener('pointerleave', onPointerLeave)
     return () => {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('pointerleave', onPointerLeave)
     }
   }, [])
 
@@ -187,6 +221,7 @@ function Layout({ children }) {
           <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </NavLink>
+          <SocialLinks compact />
           <button
             className="theme-button"
             type="button"
@@ -205,11 +240,8 @@ function Layout({ children }) {
           <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
           {' · '}
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          {' · '}
-          <a href={site.linkedin}>{site.linkedinLabel}</a>
-          {' · '}
-          <a href={site.github}>{site.githubLabel}</a>
         </p>
+        <SocialLinks />
       </footer>
     </div>
   )
@@ -276,16 +308,109 @@ function ProjectCard({ project }) {
   )
 }
 
+function CountValue({ value }) {
+  const numeric = Number(value)
+  const decimals = value.includes('.') ? value.split('.')[1].length : 0
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [shown, setShown] = useState(Number.isFinite(numeric) && !reduceMotion ? (0).toFixed(decimals) : value)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!Number.isFinite(numeric)) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const node = ref.current
+    if (!node) return undefined
+    let frame = 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const start = performance.now()
+        const tick = (now) => {
+          const progress = Math.min(1, (now - start) / 900)
+          const eased = 1 - (1 - progress) ** 3
+          setShown((numeric * eased).toFixed(decimals))
+          if (progress < 1) frame = window.requestAnimationFrame(tick)
+        }
+        frame = window.requestAnimationFrame(tick)
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      window.cancelAnimationFrame(frame)
+    }
+  }, [decimals, numeric, value])
+
+  return (
+    <p className="fact-value" ref={ref}>
+      {shown}
+    </p>
+  )
+}
+
 function AboutFacts() {
   return (
     <div className="fact-stack">
       {about.facts.map((fact) => (
         <div className="fact reveal" key={fact.label}>
-          <p className="fact-value">{fact.value}</p>
+          <CountValue value={fact.value} />
           <p className="fact-label">{fact.label}</p>
         </div>
       ))}
     </div>
+  )
+}
+
+function SocialLinks({ compact = false }) {
+  return (
+    <div className={compact ? 'social-links compact' : 'social-links'}>
+      <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+        <img src={asset('images/logos/linkedin.svg')} alt="" />
+        {compact ? null : <span>LinkedIn</span>}
+      </a>
+      <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+        <img className="github-mark" src={asset('images/logos/github.svg')} alt="" />
+        {compact ? null : <span>GitHub</span>}
+      </a>
+    </div>
+  )
+}
+
+function CopyEmail({ email }) {
+  const [copied, setCopied] = useState(false)
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <button className="copy-button" type="button" onClick={copy}>
+      {copied ? 'Copied' : 'Copy'}
+    </button>
+  )
+}
+
+function OrgMark({ item }) {
+  if (item.logo) {
+    return (
+      <span className={`exp-logo ${item.logoPlate || 'plain'}`}>
+        <img className={item.logoDark ? 'logo-on-dark' : undefined} src={asset(item.logo)} alt={item.logoAlt} />
+        {item.logoDark ? <img className="logo-on-light" src={asset(item.logoDark)} alt="" /> : null}
+      </span>
+    )
+  }
+  return (
+    <span className="exp-logo monogram" aria-hidden="true">
+      {item.monogram}
+    </span>
   )
 }
 
@@ -342,6 +467,29 @@ function HomePage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+      </section>
+      <section className="github-section">
+        <div className="section-heading reveal">
+          <h2>On GitHub</h2>
+          <a href={site.github} target="_blank" rel="noreferrer">
+            github.com/DaniSid8002
+          </a>
+        </div>
+        <div className="repo-grid">
+          {githubRepos.map((repo) => (
+            <article className="glass repo-card reveal" key={repo.name}>
+              <p className="meta">{repo.language}</p>
+              <h3>{repo.name}</h3>
+              <p>{repo.detail}</p>
+              <p className="repo-actions">
+                <Link to={`/projects/${repo.slug}`}>Open the project page</Link>
+                <a href={repo.href} target="_blank" rel="noreferrer">
+                  View the repository
+                </a>
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   )
@@ -456,15 +604,57 @@ function ProjectPage() {
           </div>
         </section>
       ) : null}
-            {project.links?.length ? (
-              <p className="project-links reveal">
-                {project.links.map((link) => (
-                  <a key={link.href} href={link.href}>
-                    {link.label}
-                  </a>
-                ))}
-              </p>
-            ) : null}
+      {project.program ? (
+        <section className="glass project-block reveal">
+          <h2>{project.program.title}</h2>
+          <p>{project.program.intro}</p>
+          <ul>
+            {project.program.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          {project.program.sample ? (
+            <>
+              <pre className="code-sample">{project.program.sample}</pre>
+              <p className="hint">{project.program.sampleNote}</p>
+            </>
+          ) : null}
+        </section>
+      ) : null}
+      {project.code ? (
+        <section className="glass project-block reveal">
+          <h2>{project.code.title}</h2>
+          <p className="meta">{project.code.language}</p>
+          <pre className="code-sample">{project.code.text}</pre>
+          <p>
+            <a href={project.code.source} target="_blank" rel="noreferrer">
+              View main.ts on GitHub
+            </a>
+          </p>
+        </section>
+      ) : null}
+      {project.embed ? (
+        <section className="glass project-block reveal">
+          <h2>Simulator</h2>
+          <p>The micro:bit simulator runs the published Robot Tour project. The LED display follows the same timed drive, stop, and turn sequence as the program above.</p>
+          <iframe
+            className="project-embed"
+            title={project.embed.title}
+            src={project.embed.src}
+            loading="lazy"
+            allow="fullscreen"
+          />
+        </section>
+      ) : null}
+      {project.links?.length ? (
+        <p className="project-links reveal">
+          {project.links.map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </p>
+      ) : null}
             {project.images.length ? (
               <section className="project-gallery reveal">
           <h2>Images</h2>
@@ -487,10 +677,15 @@ function ExperiencePage() {
       <h1 className="page-title reveal">Experience</h1>
       <ol className="timeline">
         {experience.map((item) => (
-          <li className="reveal" key={item.org}>
-            <p className="meta">{item.dates}</p>
-            <h2>{item.org}</h2>
-            <p className="role">{item.role}</p>
+          <li className="reveal" key={`${item.org}-${item.role}`}>
+            <div className="exp-head">
+              <OrgMark item={item} />
+              <div>
+                <p className="meta">{item.dates}</p>
+                <h2>{item.org}</h2>
+                <p className="role">{item.role}</p>
+              </div>
+            </div>
             <ul>
               {item.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -653,17 +848,22 @@ function ContactPage() {
         <ul className="contact-list">
           <li>
             <a href={`mailto:${site.personalEmail}`}>{site.personalEmail}</a>
+            <CopyEmail email={site.personalEmail} />
           </li>
           <li>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
-          <li>
-            <a href={site.linkedin}>{site.linkedinLabel}</a>
-          </li>
-          <li>
-            <a href={site.github}>{site.githubLabel}</a>
+            <CopyEmail email={site.email} />
           </li>
         </ul>
+        <SocialLinks />
+        <p className="contact-urls">
+          <a href={site.linkedin} target="_blank" rel="noreferrer">
+            {site.linkedinLabel}
+          </a>
+          <a href={site.github} target="_blank" rel="noreferrer">
+            {site.githubLabel}
+          </a>
+        </p>
       </div>
     </>
   )
