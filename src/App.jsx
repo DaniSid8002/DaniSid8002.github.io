@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import {
   about,
@@ -225,9 +226,10 @@ function Layout({ children }) {
           <button
             className="theme-button"
             type="button"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
         </nav>
       </header>
@@ -271,22 +273,25 @@ function ZoomImage({ image }) {
         <img src={asset(image.src)} alt={image.alt} />
         {image.caption ? <span className="caption">{image.caption}</span> : null}
       </button>
-      {open ? (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={image.alt}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setOpen(false)
-          }}
-        >
-          <button ref={closeRef} className="lightbox-close" type="button" onClick={() => setOpen(false)}>
-            Close
-          </button>
-          <img src={asset(image.src)} alt={image.alt} />
-        </div>
-      ) : null}
+      {open
+        ? createPortal(
+            <div
+              className="lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={image.alt}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) setOpen(false)
+              }}
+            >
+              <button ref={closeRef} className="lightbox-close" type="button" onClick={() => setOpen(false)}>
+                Close
+              </button>
+              <img src={asset(image.src)} alt={image.alt} />
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   )
 }
@@ -398,6 +403,35 @@ function CopyEmail({ email }) {
   )
 }
 
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d="M15.2 3.4A8.4 8.4 0 1 0 20.6 15 6.6 6.6 0 0 1 15.2 3.4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function OrgMark({ item }) {
   if (item.logo) {
     return (
@@ -483,9 +517,13 @@ function HomePage() {
               <p>{repo.detail}</p>
               <p className="repo-actions">
                 <Link to={`/projects/${repo.slug}`}>Open the project page</Link>
-                <a href={repo.href} target="_blank" rel="noreferrer">
-                  View the repository
-                </a>
+                {repo.href ? (
+                  <a href={repo.href} target="_blank" rel="noreferrer">
+                    View the repository
+                  </a>
+                ) : (
+                  <span className="meta">Private repository</span>
+                )}
               </p>
             </article>
           ))}
@@ -698,6 +736,73 @@ function ExperiencePage() {
   )
 }
 
+function CertCard({ item }) {
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef(null)
+  const triggerRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    closeRef.current?.focus()
+    function onKey(event) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      triggerRef.current?.focus()
+    }
+  }, [open])
+
+  const body = (
+    <>
+      <h3>{item.name}</h3>
+      <p className="role">{item.issuer}</p>
+      <p className="meta">{item.date}</p>
+      <p>{item.detail}</p>
+      {item.image ? <span className="cert-open">View certificate</span> : null}
+    </>
+  )
+
+  return (
+    <div className="cert-item">
+      {item.image ? (
+        <button ref={triggerRef} className="glass cert-card cert-button" type="button" onClick={() => setOpen(true)}>
+          {body}
+        </button>
+      ) : (
+        <article className="glass cert-card">{body}</article>
+      )}
+      {item.href ? (
+        <p className="cert-link">
+          <a href={item.hrefLocal ? asset(item.href) : item.href} target="_blank" rel="noreferrer">
+            {item.hrefLabel}
+          </a>
+        </p>
+      ) : null}
+      {open && item.image
+        ? createPortal(
+            <div
+              className="lightbox cert-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={item.image.alt}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) setOpen(false)
+              }}
+            >
+              <button ref={closeRef} className="lightbox-close" type="button" onClick={() => setOpen(false)}>
+                Close
+              </button>
+              <img src={asset(item.image.src)} alt={item.image.alt} />
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
+  )
+}
+
 function EducationPage() {
   usePageTitle(`Education and Skills | ${site.name}`)
   return (
@@ -713,7 +818,16 @@ function EducationPage() {
             <h2>{item.school}</h2>
             <p className="role">{item.degree}</p>
             <p className="meta">{item.dates}</p>
-            <p>{item.detail}</p>
+            {item.facts?.length ? (
+              <dl className="edu-facts">
+                {item.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
             {item.activities?.length ? (
               <>
                 <h3>Activities</h3>
@@ -739,14 +853,10 @@ function EducationPage() {
       </div>
       <section className="reveal">
         <h2>Certifications</h2>
+        <p className="hint">Open the Associate in Arts diploma or the Mastercard certificate to view it.</p>
         <div className="cert-grid">
           {certifications.map((item) => (
-            <article className="glass cert-card" key={item.name}>
-              <h3>{item.name}</h3>
-              <p className="role">{item.issuer}</p>
-              <p className="meta">{item.date}</p>
-              <p>{item.detail}</p>
-            </article>
+            <CertCard key={item.name} item={item} />
           ))}
         </div>
       </section>

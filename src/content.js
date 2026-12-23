@@ -1,6 +1,6 @@
 export const site = {
   name: 'Daniyal Siddiquie',
-  headline: 'B.S in Mechanical Engineering @ Georgia Tech',
+  headline: 'B.S. in Mechanical Engineering @ Georgia Tech',
   location: 'Atlanta, GA',
   email: 'dsiddiquie6@gatech.edu',
   personalEmail: 'dani.siddiquie@gmail.com',
@@ -21,7 +21,7 @@ export const about = {
   facts: [
     { value: '3.61', label: 'GPA at Georgia Tech' },
     { value: '2029', label: 'Expected graduation' },
-    { value: '1540', label: 'SAT score' },
+    { value: '10+', label: 'Engineering projects' },
   ],
   connect:
     'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
@@ -168,10 +168,21 @@ export const projects = [
       'I am developing a tornado detection system that applies hybrid CNN and LSTM models to more than 100 GB of NEXRAD Level II radar data.',
     role: 'I am building the models and a Python Streamlit dashboard that shows live telemetry from real-time data pipelines.',
     process: [
-      'The system uses hybrid CNN and LSTM models on NEXRAD Level II radar data.',
+      'The system uses hybrid CNN and LSTM models on NEXRAD Level II radar data. The radar archive is more than 100 GB of NEXRAD Level II data.',
       'I built real-time data pipelines and interactive dashboards in Python and Streamlit to visualize live telemetry.',
+      'The GitHub repository for this project is private. It currently holds a short README and a workspace file that points at a local tornado-detection folder, so the model code is not in that repository yet.',
     ],
     result: 'Status: in development. No measured accuracy is listed here.',
+    program: {
+      title: 'What the system is for',
+      intro:
+        'This is an in-progress detection project. The public description below is limited to the work already recorded for it.',
+      points: [
+        'Hybrid CNN and LSTM models are the planned way to read the radar data. A CNN can look at spatial radar structure, and an LSTM can follow how that structure changes over time.',
+        'The dashboard is meant to show live telemetry from the data pipeline while a case is being processed.',
+        'Accuracy numbers are not published here, because the project does not yet have a measured result to report.',
+      ],
+    },
     images: [],
   },
   {
@@ -191,7 +202,19 @@ export const projects = [
       'The signal chain is the galvanic cell, then Arduino 10-bit analog input, voltage, the polynomial model, ppm, and an LED range.',
       'I calibrated the sensor against 11 NaCl standards from 0 to 5,000 ppm in 500 ppm steps.',
       'The Arduino triggers concentration-threshold LED indicators and real-time telemetry.',
+      'The private DetectorBuilding2024 repository holds the Arduino sketches for this readout. The regional sketch reads the sensor, converts the reading to ppm, and lights an LED for the matching range.',
     ],
+    program: {
+      title: 'What the Arduino program does',
+      intro:
+        'The regional detector sketch is an Arduino program. It runs on the board with the probe and reports concentration on the serial monitor and with LEDs.',
+      points: [
+        'It reads the analog sensor, then converts the 10-bit reading to volts with volts = reading × 5.0 / 1023.',
+        'The regional version applies the fourth-order calibration model and prints the sensor reading, the voltage, and the ppm value.',
+        'A green LED marks 0 to 1,000 ppm, a red LED marks 1,000.1 to 2,500 ppm, and a blue LED marks 2,500.1 to 5,000 ppm. Outside those ranges the LEDs turn off.',
+        'An earlier version of the same sketch read a different analog pin and used a straight-line conversion, p = 50000v − 68000, before the polynomial fit.',
+      ],
+    },
     result:
       'The conversion model is p = -273086214v^4 + 216825407v^3 - 63372769v^2 + 8135828v - 388707, where v is volts and p is ppm NaCl. It is valid only within the calibrated range of 0.166 to 0.240 V.',
     images: [
@@ -214,6 +237,7 @@ export const projects = [
     process: [
       'The device uses a force-sensitive resistor, a voltage divider, and an analog-to-digital converter to digitize the sensor signal.',
       'The microcontroller reads the voltage and reports mass from 50 g to 1 kg.',
+      'I built the sensor fixture, wired the voltage divider on a breadboard, and wrote the Arduino readout with threshold LEDs.',
     ],
     images: [
       { src: 'images/force-sensor-setup.jpg', alt: 'Sensor, breadboard, and Arduino for the force and mass device', caption: 'Sensor, breadboard and Arduino' },
@@ -295,11 +319,24 @@ Date        Map          Agent      K/D/A      Result
     meta: 'Science Olympiad, 2023 to 2024',
     filters: ['electronics', 'software'],
     summary:
-      'I built a MakeCode micro:bit project for the Science Olympiad Robot Tour event.',
+      'I built a MakeCode micro:bit project for the Science Olympiad Robot Tour event. The published program drives, stops, and turns on a timer, and the LED display shows which part of the run is active.',
     role: 'I wrote the Robot Tour program as a MakeCode project that can also be imported as a micro:bit extension.',
     process: [
-      'The project is published as a MakeCode repository and a GitHub Pages page.',
+      'The project is published as a MakeCode repository and a GitHub Pages page. The simulator on this page runs that published project.',
+      'Button A turns the motors on. For the first 5 seconds the display shows 2 and the robot drives straight in small steps.',
+      'At 5 seconds the display shows 3 and the motors stop. From 5 seconds to 10.5 seconds the display shows 4 and the robot turns right in small steps.',
+      'After that turn the display shows 5 and the program pauses. Commented lines in the source show an earlier attempt to turn and drive again.',
     ],
+    program: {
+      title: 'How the run is sequenced',
+      intro:
+        'Robot Tour asks the robot to follow a set path. This program uses elapsed time, rather than a sensor on the field, to switch between driving, stopping, and turning.',
+      points: [
+        'The forever loop checks running time and changes the motion only while that time window is open.',
+        'The display number is a status light for the current step, so the same run can be watched on the micro:bit while the motors move.',
+        'A separate private repository holds a compiled micro:bit hex file named for the real Robot Tour run. The source shown here is the public MakeCode project.',
+      ],
+    },
     links: [
       { href: 'https://github.com/DaniSid8002/RobotTour23-24', label: 'View on GitHub' },
       { href: 'https://makecode.microbit.org/#pub:github:DaniSid8002/RobotTour23-24', label: 'Open the blocks in MakeCode' },
@@ -354,7 +391,21 @@ basic.forever(function () {
     process: [
       'The script follows a Hayes range-pair count in the style of ASTM E1049.',
       'It writes the counted cycles, with range and mean, to a CSV file and can plot the signal and a histogram of cycle ranges.',
+      'The source is in a private GitHub repository. The notes in that file list me and Ali P. Gordon as authors.',
     ],
+    program: {
+      title: 'What the script does',
+      intro:
+        'Fatigue life depends on how large the load swings are, not only on the peak load. This command-line script turns a recorded signal into the cycles those swings represent.',
+      points: [
+        'It reads a CSV with time and signal columns. If those names are missing, it uses the first two columns.',
+        'Repeated equal samples are dropped, then peaks and valleys are kept as turning points. The first and last samples stay in that list.',
+        'The Hayes count walks those turning points on a stack. When a later range is at least as large as the range before it, the earlier range is counted as a cycle, with its range, mean, and whether it is a half cycle or a full cycle.',
+        'Any ranges left on the stack at the end are written out as half cycles.',
+        'The results go to a CSV with range, mean, count, and the start and end sample of each cycle. An optional plot marks the turning points on the signal and draws a histogram of the cycle ranges.',
+        'At the end it prints how many samples it read, how many cycles it counted, and how long the run took.',
+      ],
+    },
     images: [],
   },
 ]
@@ -498,7 +549,11 @@ export const education = [
     school: 'Georgia Institute of Technology',
     degree: 'B.S. Mechanical Engineering',
     dates: 'Aug 2026 – Present',
-    detail: 'GPA 3.61/4.00. Expected May 2029. Planning to minor in Robotics and AI/ML.',
+    facts: [
+      { label: 'GPA', value: '3.61 / 4.00' },
+      { label: 'Expected graduation', value: 'May 2029' },
+      { label: 'Planned minor', value: 'Robotics and AI/ML' },
+    ],
     logo: 'images/logos/georgia-tech-2021.svg',
     logoAlt: 'Georgia Institute of Technology logo',
     logoTone: 'light',
@@ -514,10 +569,37 @@ export const education = [
     ],
   },
   {
+    school: 'University of Florida',
+    degree: 'Dual enrollment',
+    dates: 'Jan 2025 – May 2025',
+    facts: [{ label: 'Course', value: 'EEL 3872, Artificial Intelligence Fundamentals' }],
+    logo: 'images/logos/uf.svg',
+    logoAlt: 'University of Florida logo',
+    logoTone: 'light',
+    coursework: ['EEL 3872 Artificial Intelligence Fundamentals'],
+  },
+  {
+    school: 'University of Central Florida',
+    degree: 'Dual enrollment',
+    dates: 'Aug 2025 – May 2026',
+    facts: [
+      { label: 'GPA', value: '4.00' },
+      { label: 'Course', value: 'LIT 2110, World Literature 1' },
+    ],
+    logo: 'images/logos/ucf.svg',
+    logoAlt: 'University of Central Florida logo',
+    logoTone: 'dark',
+    coursework: ['LIT 2110 World Literature 1'],
+  },
+  {
     school: 'Valencia College',
     degree: 'Associate in Arts, dual enrollment',
     dates: 'Aug 2025 – May 2026',
-    detail: 'GPA 4.00. President’s List Honor Roll. Associate in Arts issued May 2026.',
+    facts: [
+      { label: 'GPA', value: '4.00' },
+      { label: 'Honor', value: 'President’s List Honor Roll' },
+      { label: 'Degree issued', value: 'Associate in Arts, May 2026' },
+    ],
     logo: 'images/logos/valencia.svg',
     logoAlt: 'Valencia College logo',
     logoTone: 'light',
@@ -530,31 +612,19 @@ export const education = [
     ],
   },
   {
-    school: 'University of Central Florida',
-    degree: 'Dual enrollment',
-    dates: 'Aug 2025 – May 2026',
-    detail: 'GPA 4.00.',
-    logo: 'images/logos/ucf.svg',
-    logoAlt: 'University of Central Florida logo',
-    logoTone: 'dark',
-    coursework: ['LIT 2110 World Literature 1'],
-  },
-  {
-    school: 'University of Florida',
-    degree: 'Dual enrollment',
-    dates: 'Jan 2025 – May 2025',
-    detail: 'EEL 3872, Artificial Intelligence Fundamentals.',
-    logo: 'images/logos/uf.svg',
-    logoAlt: 'University of Florida logo',
-    logoTone: 'light',
-    coursework: ['EEL 3872 Artificial Intelligence Fundamentals'],
-  },
-  {
     school: 'Orlando Science High School',
     degree: 'Class of 2026',
     dates: 'Aug 2022 – May 2026',
-    detail:
-      'Valedictorian. GPA 4.00 unweighted, 5.385 weighted. 18 AP courses. 11 AP exam scores of 5 and 3 scores of 4. SAT 1540, ACT 36, PSAT 1500.',
+    facts: [
+      { label: 'Honor', value: 'Valedictorian' },
+      { label: 'Unweighted GPA', value: '4.00' },
+      { label: 'Weighted GPA', value: '5.385' },
+      { label: 'AP courses', value: '18' },
+      { label: 'AP scores', value: '11 scores of 5 and 3 scores of 4' },
+      { label: 'SAT', value: '1540' },
+      { label: 'ACT', value: '36' },
+      { label: 'PSAT', value: '1500' },
+    ],
     logo: 'images/logos/oshs.png',
     logoAlt: 'Orlando Science Schools logo',
     logoTone: 'light',
@@ -590,7 +660,13 @@ export const certifications = [
     name: 'Associate in Arts',
     issuer: 'Valencia College',
     date: 'May 2026',
-    detail: 'Issued after dual enrollment.',
+    detail: 'Associate in Arts diploma, conferred May 3, 2026.',
+    image: {
+      src: 'images/certs/valencia-aa.png',
+      alt: 'Valencia College Associate in Arts diploma for Daniyal Ahmed Siddiquie',
+    },
+    href: 'https://www.parchment.com/lp/award/67dc453a-2610-49cd-91d7-a80f2c3abc30',
+    hrefLabel: 'Open the Parchment record',
   },
   {
     name: 'Autodesk Certified User',
@@ -601,8 +677,15 @@ export const certifications = [
   {
     name: 'Mastercard Cybersecurity Job Simulation',
     issuer: 'Forage',
-    date: 'May 2025',
-    detail: 'Job simulation covering a cybersecurity workflow.',
+    date: 'May 31, 2025',
+    detail: 'Certificate of completion for the phishing simulation and the results review.',
+    image: {
+      src: 'images/certs/mastercard-cybersecurity.jpg',
+      alt: 'Forage certificate of completion for Daniyal Siddiquie, Mastercard Cybersecurity Job Simulation',
+    },
+    href: 'images/certs/mastercard-cybersecurity.pdf',
+    hrefLabel: 'Open the certificate PDF',
+    hrefLocal: true,
   },
 ]
 
@@ -718,14 +801,37 @@ export const githubRepos = [
     slug: 'valo-analyzer',
     href: 'https://github.com/DaniSid8002/ValoAnalyzer',
     language: 'Python',
-    detail: 'Valorant match analyzer with a command-line view and a Streamlit dashboard.',
+    detail:
+      'Pulls recent Valorant matches from the HenrikDev API, caches matches that will not change, and shows win rate, kill/death, map and agent splits, trends, and kill locations in a terminal or a Streamlit dashboard.',
   },
   {
     name: 'RobotTour23-24',
     slug: 'robot-tour',
     href: 'https://github.com/DaniSid8002/RobotTour23-24',
     language: 'TypeScript',
-    detail: 'MakeCode micro:bit project for Science Olympiad Robot Tour.',
+    detail:
+      'MakeCode micro:bit program for Science Olympiad Robot Tour. Button A starts the motors, then a timer drives straight, stops, and turns right while the LED display shows the current step.',
+  },
+  {
+    name: 'CycleCounting',
+    slug: 'fatigue-cycle-counting',
+    language: 'Python',
+    detail:
+      'Command-line Hayes range-pair counter for fatigue data. It reads a time-series CSV, finds turning points, and writes each cycle’s range and mean, with optional plots.',
+  },
+  {
+    name: 'TornadoDetectionAIModel',
+    slug: 'tornado-detection',
+    language: 'Python',
+    detail:
+      'In-progress tornado detection work using hybrid CNN and LSTM models on more than 100 GB of NEXRAD Level II radar data, with a Streamlit dashboard for live telemetry. No measured accuracy yet.',
+  },
+  {
+    name: 'DetectorBuilding2024',
+    slug: 'orp-sensor',
+    language: 'Arduino',
+    detail:
+      'Arduino detector sketches that read an analog sensor, convert the voltage to a concentration, print the result, and light an LED for the matching range.',
   },
 ]
 
