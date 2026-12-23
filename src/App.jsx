@@ -116,6 +116,10 @@ function Starfield() {
     }
 
     function draw() {
+      if (document.hidden) {
+        frame = 0
+        return
+      }
       const light = document.documentElement.dataset.theme === 'light'
       const ink = light ? '22, 32, 48' : '255, 255, 255'
       context.clearRect(0, 0, width, height)
@@ -150,16 +154,27 @@ function Starfield() {
       frame = window.requestAnimationFrame(draw)
     }
 
+    function onVisibility() {
+      if (document.hidden) {
+        if (frame) window.cancelAnimationFrame(frame)
+        frame = 0
+        return
+      }
+      if (!frame) frame = window.requestAnimationFrame(draw)
+    }
+
     resize()
     draw()
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', onPointer)
     window.addEventListener('pointerleave', onPointerLeave)
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('pointerleave', onPointerLeave)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 
@@ -296,13 +311,22 @@ function ZoomImage({ image }) {
   )
 }
 
-function ProjectCard({ project }) {
+function projectKind(project) {
+  const match = filters.find((item) => project.filters.includes(item.id))
+  return match ? match.label : 'Project'
+}
+
+function ProjectCard({ project, index = 0 }) {
   return (
-    <article className="card reveal">
+    <article className="card reveal" style={{ '--stagger': Math.min(index, 5) }}>
       <Link to={`/projects/${project.slug}`}>
         {project.cardImage ? (
           <img src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
-        ) : null}
+        ) : (
+          <div className="card-fallback" aria-hidden="true">
+            <span>{projectKind(project)}</span>
+          </div>
+        )}
         <div className="card-body">
           <h2>{project.title}</h2>
           <p className="meta">{project.meta}</p>
@@ -313,15 +337,25 @@ function ProjectCard({ project }) {
   )
 }
 
+function parseCount(value) {
+  const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/)
+  if (!match) return null
+  const numericText = match[1]
+  return {
+    numeric: Number(numericText),
+    decimals: numericText.includes('.') ? numericText.split('.')[1].length : 0,
+    suffix: match[2],
+  }
+}
+
 function CountValue({ value }) {
-  const numeric = Number(value)
-  const decimals = value.includes('.') ? value.split('.')[1].length : 0
-  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const [shown, setShown] = useState(Number.isFinite(numeric) && !reduceMotion ? (0).toFixed(decimals) : value)
+  const parsed = parseCount(value)
+  const [shown, setShown] = useState(value)
   const ref = useRef(null)
 
   useEffect(() => {
-    if (!Number.isFinite(numeric)) return undefined
+    const count = parseCount(value)
+    if (!count) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const node = ref.current
     if (!node) return undefined
@@ -334,9 +368,11 @@ function CountValue({ value }) {
         const tick = (now) => {
           const progress = Math.min(1, (now - start) / 900)
           const eased = 1 - (1 - progress) ** 3
-          setShown((numeric * eased).toFixed(decimals))
+          setShown(`${(count.numeric * eased).toFixed(count.decimals)}${count.suffix}`)
           if (progress < 1) frame = window.requestAnimationFrame(tick)
+          else setShown(value)
         }
+        setShown(`${(0).toFixed(count.decimals)}${count.suffix}`)
         frame = window.requestAnimationFrame(tick)
       },
       { threshold: 0.4 },
@@ -346,11 +382,11 @@ function CountValue({ value }) {
       observer.disconnect()
       window.cancelAnimationFrame(frame)
     }
-  }, [decimals, numeric, value])
+  }, [value])
 
   return (
     <p className="fact-value" ref={ref}>
-      {shown}
+      {parsed ? shown : value}
     </p>
   )
 }
@@ -454,7 +490,7 @@ function HomePage() {
 
   return (
     <>
-      <section className="hero reveal">
+      <section className="hero hero-enter">
         <p className="eyebrow">Mechanical engineering</p>
         <h1>{site.name}</h1>
         <p className="lede">{site.headline}</p>
@@ -486,8 +522,8 @@ function HomePage() {
           <Link to="/projects">All projects</Link>
         </div>
         <div className="card-grid">
-          {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {featured.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </section>
@@ -510,8 +546,8 @@ function HomePage() {
           </a>
         </div>
         <div className="repo-grid">
-          {githubRepos.map((repo) => (
-            <article className="glass repo-card reveal" key={repo.name}>
+          {githubRepos.map((repo, index) => (
+            <article className="glass repo-card reveal" key={repo.name} style={{ '--stagger': Math.min(index, 5) }}>
               <p className="meta">{repo.language}</p>
               <h3>{repo.name}</h3>
               <p>{repo.detail}</p>
@@ -558,8 +594,8 @@ function ProjectsPage() {
         ))}
       </div>
       <div className="card-grid">
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {visible.map((project, index) => (
+          <ProjectCard key={`${filter}-${project.slug}`} project={project} index={index} />
         ))}
       </div>
     </>
@@ -718,13 +754,16 @@ function ExperiencePage() {
     <>
       <h1 className="page-title reveal">Experience</h1>
       <ol className="timeline">
-        {experience.map((item) => (
-          <li className="reveal" key={`${item.org}-${item.role}`}>
+        {experience.map((item, index) => (
+          <li className="reveal" key={`${item.org}-${item.role}`} style={{ '--stagger': Math.min(index, 4) }}>
             <div className="exp-head">
               <OrgMark item={item} />
               <div>
                 <p className="meta">{item.dates}</p>
-                <h2>{item.org}</h2>
+                <div className="exp-title">
+                  <h2>{item.org}</h2>
+                  {item.dates.includes('Present') ? <span className="current-tag">Current</span> : null}
+                </div>
                 <p className="role">{item.role}</p>
               </div>
             </div>
@@ -814,8 +853,12 @@ function EducationPage() {
       <h1 className="page-title reveal">Education and Skills</h1>
       <p className="lede center reveal">{site.headline}</p>
       <div className="edu-grid">
-        {education.map((item) => (
-          <section className={`glass edu-card reveal${item.current ? ' edu-current' : ''}`} key={item.school}>
+        {education.map((item, index) => (
+          <section
+            className={`glass edu-card reveal${item.current ? ' edu-current' : ''}`}
+            key={item.school}
+            style={{ '--stagger': Math.min(index, 4) }}
+          >
             <div className={`edu-logo ${item.logoTone}`}>
               <img src={asset(item.logo)} alt={item.logoAlt} />
             </div>
