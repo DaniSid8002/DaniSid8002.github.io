@@ -11,12 +11,6 @@ export const site = {
   photo: 'images/portrait.jpg',
   photoAlt: 'Portrait of Daniyal Siddiquie',
   featured: ['scotch-yoke', 'ftc-robotics', 'orp-sensor'],
-  now: [
-    { label: 'Georgia Tech', value: 'B.S. Mechanical Engineering' },
-    { label: 'Yellow Jacket Space Program', value: 'Avionics hardware' },
-    { label: 'HyTech Racing', value: 'Mechanical design' },
-    { label: 'ASME', value: 'Member' },
-  ],
 }
 
 export const about = {
