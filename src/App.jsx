@@ -1033,6 +1033,18 @@ function ContactPage() {
   )
 }
 
+function NotFoundPage() {
+  usePageTitle(`Page not found | ${site.name}`)
+  return (
+    <>
+      <h1 className="page-title">Page not found</h1>
+      <p>
+        <Link to="/">Back home</Link>
+      </p>
+    </>
+  )
+}
+
 export default function App() {
   return (
     <Layout>
@@ -1044,17 +1056,7 @@ export default function App() {
         <Route path="/education" element={<EducationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route
-          path="*"
-          element={
-            <>
-              <h1 className="page-title">Page not found</h1>
-              <p>
-                <Link to="/">Back home</Link>
-              </p>
-            </>
-          }
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>
   )
