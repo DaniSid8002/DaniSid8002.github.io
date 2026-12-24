@@ -15,8 +15,8 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    'Mechanical Engineering student at the Georgia Institute of Technology planning to minor in Robotics and AI/ML, with a strong interest in futuristic robotics, intelligent systems, and human centered technology. I am a member of ASME. Experienced in robotics engineering, STEM outreach, leadership, and programming.',
-    'Passionate about building innovative technologies that create meaningful real world impact. Currently seeking research, technical, and collaborative opportunities to grow, learn, and contribute.',
+    'I am a mechanical engineering student at the Georgia Institute of Technology, and I plan to minor in Robotics and AI/ML. I am interested in robotics, intelligent systems, and human-centered technology. I am a member of ASME, with experience in robotics, STEM outreach, leadership, and programming.',
+    'I like building technology that can make a real difference. I am looking for research, technical, and collaborative opportunities where I can learn and contribute.',
   ],
   facts: [
     { value: '3.61', label: 'GPA at Georgia Tech' },
@@ -24,7 +24,7 @@ export const about = {
     { value: '10+', label: 'Engineering projects' },
   ],
   connect:
-    'Feel free to connect or reach out for a quick chat about engineering, robotics, AI, or emerging technology.',
+    'Feel free to reach out if you want to talk about engineering, robotics, AI, or emerging technology.',
   languages: [
     'English, native or bilingual proficiency',
     'Urdu, limited working proficiency',
@@ -52,17 +52,17 @@ export const projects = [
     },
     summary:
       'I designed a three-part Scotch yoke in SolidWorks, printed it in SLS nylon, and checked the printed parts against the CAD model with dial calipers.',
-    problem: 'Turn continuous rotation into reciprocating linear motion with few parts.',
-    role: 'This was my individual project. I sketched the concepts, modeled the three parts in SolidWorks, set the SLS nylon design rules, printed the parts, and measured them.',
+    problem: 'The mechanism has to turn continuous rotation into back-and-forth linear motion with only a few parts.',
+    role: 'This was my individual project. I sketched the concepts, modeled the three parts in SolidWorks, set the design rules for SLS nylon, printed the parts, and measured them.',
     process: [
       'I started with three concept sketches, then mapped each function to a part. The crank wheel takes rotary input, an off-center pin drives the slot, and two upright brackets limit the yoke to one direction of travel.',
       'I modeled the crank wheel, slot yoke, and base plate in SolidWorks. The SLS rules I used were 0.3 mm radial pivot clearance, 0.5 mm track clearance per side, 3 mm walls, 3.25 mm minimum holes and pockets, and 1.5 mm minimum features.',
-      'I made part drawings for the base plate, crank wheel, and slot yoke, plus an assembly drawing. Dimensions on the drawings are in inches.',
+      'I made dimensioned drawings of the base plate, crank wheel, and slot yoke, plus an assembly drawing. The drawing dimensions are in inches.',
     ],
     result:
       'All 11 features I measured with dial calipers were within 0.008 in of the CAD nominal.',
     change:
-      'The drive pin printed 0.008 in undersize, which allowed play in the slot. The next version increases the nominal pin diameter to at least 0.210 in and improves the pivots.',
+      'The drive pin printed 0.008 in undersize, which left play in the slot. On the next version I would increase the pin diameter to at least 0.210 in and tighten the pivots.',
     measurements: [
       ['Base width', '2.56', '2.552', '-0.008'],
       ['Base length', '2.95', '2.947', '-0.003'],
@@ -106,15 +106,15 @@ export const projects = [
       alt: 'Team CAD model of the Decode FTC robot',
     },
     summary:
-      'I work with FTC teams 22012 and 31000. On team 22012 I am a mechanical and electrical engineer, designing, fabricating, and integrating robot subsystems.',
-    role: 'On team 22012 I collaborate with teammates to design, develop, fabricate, and integrate key robot subsystems. The drivetrain, virtual four-bar, and cycle-time change below are team results.',
+      'I work with FTC teams 22012 and 31000. On team 22012 I build, fabricate, wire, and integrate robot subsystems, and I help with CAD and design ideas.',
+    role: 'On team 22012 I work with teammates on mechanical building, fabrication, wiring, and subsystem integration, with some CAD and brainstorming. The drivetrain, virtual four-bar, and cycle-time numbers below are team results.',
     process: [
       'I modeled an early prototype of the paper airplane launching mechanism in Onshape.',
       'At an Into the Deep meet, I repaired the broken hook and part of the outtake bucket before the next match.',
-      'A first team drivetrain model in Fusion 360 grew into a full robot with linear slides. The launcher study was modeled in Onshape.',
+      'The team’s first drivetrain model in Fusion 360 grew into a full robot with linear slides. I modeled the launcher study in Onshape.',
     ],
     result:
-      'Team results: the team qualified for the FTC World Championship, earned 1st Place Control Award, and earned 3rd Place Inspire Award at State. On the Into the Deep robot, the team drivetrain was a 14 x 14 in belted drivetrain with faster motors that raised top speed to about 70 in/s. The team intake and outtake used a coaxial virtual four-bar that rotates on two axes. A motor trade-off cut sample cycle time from 10 s to 7 s.',
+      'These are team results. The team qualified for the FTC World Championship and earned the 1st Place Control Award and the 3rd Place Inspire Award at State. On the Into the Deep robot, the team used a 14 x 14 in belted drivetrain. Faster motors raised the top speed to about 70 in/s. The intake and outtake used a coaxial virtual four-bar that rotates on two axes. A motor change cut the sample cycle time from 10 seconds to 7 seconds.',
     images: [
       { src: 'images/ftc-rookie-robot.jpg', alt: 'Rookie season FTC robot, team 22012', caption: 'Rookie season robot (team)' },
       { src: 'images/ftc-into-the-deep-robot.jpg', alt: 'Person repairing an FTC robot with pocketed metal side plates', caption: 'Into the Deep robot (team)' },
@@ -141,10 +141,10 @@ export const projects = [
       'Student concept for ME 1670. Not affiliated with Casio.',
     summary:
       'Our five-person team designed a sunglasses prototype styled after the Casio F91W watch, with a matching case and strap.',
-    role: 'My drawings are the case, strap, and strap adjuster, plus assembly and exploded views. I also contributed to surface modeling, rendering, and GD&T.',
+    role: 'I drew the case, the strap, and the strap adjuster, and I made the assembly and exploded-view drawings. I also helped with surface modeling, rendering, and GD&T.',
     process: [
-      'I detailed the case, strap, and strap adjuster with dimensioned SolidWorks drawings, including section and detail views.',
-      'I produced assembly and exploded-view drawings of the sunglasses and two case designs.',
+      'I made dimensioned SolidWorks drawings of the case, strap, and strap adjuster, including section and detail views.',
+      'I also made assembly and exploded-view drawings of the sunglasses and of two case designs.',
     ],
     images: [
       { src: 'images/casio-product-views.jpg', alt: 'Team render showing front, angled, and side views of the sunglasses', caption: 'Product views (team render)' },
@@ -165,22 +165,22 @@ export const projects = [
     meta: '2024 to 2026, in development',
     filters: ['software'],
     summary:
-      'I am developing a tornado detection system that applies hybrid CNN and LSTM models to more than 100 GB of NEXRAD Level II radar data.',
-    role: 'I am building the models and a Python Streamlit dashboard that shows live telemetry from real-time data pipelines.',
+      'I am building a tornado detection system that uses hybrid CNN and LSTM models on more than 100 GB of NEXRAD Level II radar data.',
+    role: 'I am building the models and a Streamlit dashboard in Python that shows live telemetry from the data pipeline.',
     process: [
-      'The system uses hybrid CNN and LSTM models on NEXRAD Level II radar data. The radar archive is more than 100 GB of NEXRAD Level II data.',
-      'I built real-time data pipelines and interactive dashboards in Python and Streamlit to visualize live telemetry.',
-      'The GitHub repository for this project is private. It currently holds a short README and a workspace file that points at a local tornado-detection folder, so the model code is not in that repository yet.',
+      'The system uses hybrid CNN and LSTM models on NEXRAD Level II radar data. The radar archive is more than 100 GB.',
+      'I built a real-time data pipeline and a dashboard in Python and Streamlit so the live telemetry can be watched while a case is processed.',
+      'The project is still in development, and the model repository is private.',
     ],
-    result: 'Status: in development. No measured accuracy is listed here.',
+    result: 'The project is still in development. A measured accuracy is not available yet.',
     program: {
       title: 'What the system is for',
       intro:
-        'This is an in-progress detection project. The public description below is limited to the work already recorded for it.',
+        'The system is meant to read weather radar and flag signs of a tornado, then show the pipeline status while a case is processed.',
       points: [
-        'Hybrid CNN and LSTM models are the planned way to read the radar data. A CNN can look at spatial radar structure, and an LSTM can follow how that structure changes over time.',
-        'The dashboard is meant to show live telemetry from the data pipeline while a case is being processed.',
-        'Accuracy numbers are not published here, because the project does not yet have a measured result to report.',
+        'A CNN can look at the shape of the radar image, and an LSTM can follow how that shape changes over time.',
+        'The dashboard is meant to show live telemetry from the data pipeline during a run.',
+        'A measured accuracy is not available yet, so none is reported on this page.',
       ],
     },
     images: [],
@@ -195,22 +195,22 @@ export const projects = [
       alt: 'ORP probe, Arduino, breadboard, and calibration cups on a table',
     },
     summary:
-      'I built a custom oxidation-reduction potential galvanic cell and used an Arduino UNO to estimate NaCl concentration from 0 to 5,000 ppm.',
-    role: 'I worked on the probe, wiring, code, and calibration against standard solutions, using a fourth-order polynomial fit. I also authored a 32-page engineering design log.',
+      'I built an oxidation-reduction potential galvanic cell and used an Arduino UNO to estimate sodium chloride concentration from 0 to 5,000 ppm.',
+    role: 'I built the probe, wired the circuit, wrote the code, and calibrated the sensor against standard solutions with a fourth-order polynomial fit. I also wrote a 32-page engineering design log.',
     process: [
       'The probe is a galvanic cell with copper and silver wire and a CuSO4 salt bridge.',
       'The signal chain is the galvanic cell, then Arduino 10-bit analog input, voltage, the polynomial model, ppm, and an LED range.',
       'I calibrated the sensor against 11 NaCl standards from 0 to 5,000 ppm in 500 ppm steps.',
-      'The Arduino triggers concentration-threshold LED indicators and real-time telemetry.',
-      'The private DetectorBuilding2024 repository holds the Arduino sketches for this readout. The regional sketch reads the sensor, converts the reading to ppm, and lights an LED for the matching range.',
+      'The Arduino lights an LED for the concentration range and prints the reading as it runs.',
+      'The Arduino sketches for this readout are in a private repository. The later sketch reads the sensor, converts the reading to ppm, and lights an LED for the matching range.',
     ],
     program: {
       title: 'What the Arduino program does',
       intro:
-        'The regional detector sketch is an Arduino program. It runs on the board with the probe and reports concentration on the serial monitor and with LEDs.',
+        'The Arduino program runs on the board with the probe. It reports the concentration on the serial monitor and with LEDs.',
       points: [
         'It reads the analog sensor, then converts the 10-bit reading to volts with volts = reading × 5.0 / 1023.',
-        'The regional version applies the fourth-order calibration model and prints the sensor reading, the voltage, and the ppm value.',
+        'The later version applies the fourth-order calibration model and prints the sensor reading, the voltage, and the ppm value.',
         'A green LED marks 0 to 1,000 ppm, a red LED marks 1,000.1 to 2,500 ppm, and a blue LED marks 2,500.1 to 5,000 ppm. Outside those ranges the LEDs turn off.',
         'An earlier version of the same sketch read a different analog pin and used a straight-line conversion, p = 50000v − 68000, before the polynomial fit.',
       ],
@@ -233,11 +233,11 @@ export const projects = [
     },
     summary:
       'I built a force-sensing device that measured voltage and mass from 50 g to 1 kg in real time.',
-    role: 'I built the sensor fixture, voltage divider, and Arduino circuit around a force-sensitive resistor, and wrote the readout code with threshold LEDs.',
+    role: 'I built the sensor fixture, the voltage divider, and the Arduino circuit around a force-sensitive resistor. I also wrote the readout code and the threshold LEDs.',
     process: [
-      'The device uses a force-sensitive resistor, a voltage divider, and an analog-to-digital converter to digitize the sensor signal.',
-      'The microcontroller reads the voltage and reports mass from 50 g to 1 kg.',
-      'I built the sensor fixture, wired the voltage divider on a breadboard, and wrote the Arduino readout with threshold LEDs.',
+      'A force-sensitive resistor and a voltage divider turn the applied force into a voltage.',
+      'The Arduino reads that voltage and reports mass from 50 g to 1 kg.',
+      'Threshold LEDs show which mass range the reading falls in.',
     ],
     images: [
       { src: 'images/force-sensor-setup.jpg', alt: 'Sensor, breadboard, and Arduino for the force and mass device', caption: 'Sensor, breadboard and Arduino' },
@@ -249,12 +249,12 @@ export const projects = [
     meta: 'Independent project',
     filters: ['software'],
     summary:
-      'I built a TensorFlow LSTM model for stock price prediction with sentiment analysis, using Node.js REST APIs and React.js for visualization.',
-    role: 'I built the model, the data APIs, and the visualization.',
+      'I built a TensorFlow LSTM model that predicts stock prices and uses sentiment analysis. Node.js APIs and a React.js page show the results.',
+    role: 'I built the model, the data APIs, and the charts.',
     process: [
-      'The model is a TensorFlow LSTM neural network.',
-      'Sentiment analysis is part of the prediction work.',
-      'Node.js REST APIs and React.js are used for data visualization.',
+      'The prediction model is a TensorFlow LSTM neural network.',
+      'Sentiment analysis is part of how the model makes a prediction.',
+      'Node.js REST APIs supply the data, and React.js shows the results.',
     ],
     images: [],
   },
@@ -263,7 +263,7 @@ export const projects = [
     title: 'Breast Tumor Classification',
     meta: 'Independent project',
     filters: ['software'],
-    summary: 'I built a deep learning model for breast tumor classification.',
+    summary: 'I built a deep learning model that classifies breast tumors.',
     role: 'I built the classification model.',
     images: [],
   },
@@ -273,8 +273,8 @@ export const projects = [
     meta: 'STEM book, 2025',
     filters: [],
     summary:
-      'I authored, edited, and self-published a STEM book for young robotics readers. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using Penn State materials studies.',
-    role: 'I authored, edited, and self-published the book.',
+      'I wrote, edited, and self-published a STEM book for young robotics readers. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
+    role: 'I wrote, edited, and self-published the book.',
     images: [],
   },
   {
@@ -296,7 +296,7 @@ export const projects = [
     program: {
       title: 'What the program does',
       intro:
-        'ValoAnalyzer is a local Python app. It needs a HenrikDev API key and runs on your machine, so this page describes the program and links to the source.',
+        'ValoAnalyzer is a local Python app. It uses a HenrikDev API key and runs on the reader’s own computer. This page describes the program and links to the source.',
       points: [
         'The command-line version prints recent matches and summary tables with python -m src.main.',
         'The Streamlit dashboard filters matches and charts win rate, kill/death ratio, ACS, ADR, headshot rate, and first bloods.',
@@ -309,7 +309,7 @@ Date        Map          Agent      K/D/A      Result
 -----------------------------------------------------
 2026-06-10  Ascent       Jett       21/14/5    WIN  (13-11)
 2026-06-09  Bind         Sage       8/12/9     LOSS (9-13)`,
-      sampleNote: 'Sample command-line layout from the project README. These rows are the README example, not a live match history.',
+      sampleNote: 'Example command-line output from the project README.',
     },
     images: [],
   },
@@ -319,22 +319,22 @@ Date        Map          Agent      K/D/A      Result
     meta: 'Science Olympiad, 2023 to 2024',
     filters: ['electronics', 'software'],
     summary:
-      'I built a MakeCode micro:bit project for the Science Olympiad Robot Tour event. The published program drives, stops, and turns on a timer, and the LED display shows which part of the run is active.',
-    role: 'I wrote the Robot Tour program as a MakeCode project that can also be imported as a micro:bit extension.',
+      'I built a MakeCode micro:bit program for Science Olympiad Robot Tour. The robot drives, stops, and turns on a timer, and the LED display shows which part of the run is active.',
+    role: 'I wrote the Robot Tour program in MakeCode. The same project can be imported as a micro:bit extension.',
     process: [
-      'The project is published as a MakeCode repository and a GitHub Pages page. The simulator on this page runs that published project.',
+      'The program is published as a MakeCode project. The simulator on this page runs that published version.',
       'Button A turns the motors on. For the first 5 seconds the display shows 2 and the robot drives straight in small steps.',
       'At 5 seconds the display shows 3 and the motors stop. From 5 seconds to 10.5 seconds the display shows 4 and the robot turns right in small steps.',
-      'After that turn the display shows 5 and the program pauses. Commented lines in the source show an earlier attempt to turn and drive again.',
+      'After the turn, the display shows 5 and the program pauses. Commented lines in the source show an earlier try at turning and driving again.',
     ],
     program: {
       title: 'How the run is sequenced',
       intro:
-        'Robot Tour asks the robot to follow a set path. This program uses elapsed time, rather than a sensor on the field, to switch between driving, stopping, and turning.',
+        'Robot Tour asks the robot to follow a set path. This program uses elapsed time to switch between driving, stopping, and turning.',
       points: [
-        'The forever loop checks running time and changes the motion only while that time window is open.',
-        'The display number is a status light for the current step, so the same run can be watched on the micro:bit while the motors move.',
-        'A separate private repository holds a compiled micro:bit hex file named for the real Robot Tour run. The source shown here is the public MakeCode project.',
+        'The loop checks the running time and changes the motion only inside each time window.',
+        'The number on the display marks the current step, so the run can be watched on the micro:bit while the motors move.',
+        'The source on this page is the public MakeCode project.',
       ],
     },
     links: [
@@ -395,20 +395,20 @@ basic.forever(function () {
     },
     coverContain: true,
     summary:
-      'Dr. Ali P. Gordon led this fatigue project. I contributed the cycle counting tool with Drew Takeda, and I wrote the Python counting scripts with Dr. Gordon.',
+      'Dr. Ali P. Gordon led this fatigue project and contributed to the work. With Drew Takeda, I built the cycle counting tool. With Dr. Gordon, I wrote the Python counting scripts.',
     problem:
       'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
-    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon. Those scripts are in a public GitHub repository.',
+    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon, and those scripts are in a public GitHub repository.',
     process: [
-      'Cycle counting turns a time history of stress or strain into discrete cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
-      'A fatigue life estimate usually follows four steps: acquire the load history, count the cycles, calculate damage for those cycles, and sum the damage.',
-      'The tool takes a stress or strain history and a counting method, then returns a histogram of the counted results.',
-      'An input file has two columns. Column 1 is time or a sample index. It keeps the readings in order and can be used for plots. The count itself needs the sequence, not even time spacing. Column 2 is the load history, such as stress, strain, force, or displacement, in consistent units such as MPa, N, or mm.',
+      'Cycle counting turns a stress or strain history into separate cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
+      'A fatigue life estimate usually has four steps: record the load history, count the cycles, calculate the damage from those cycles, and add the damage together.',
+      'The tool takes a stress or strain history and a counting method, then shows the counted results as a histogram.',
+      'An input file has two columns. The first column is time or a sample index. It keeps the readings in order and can be used for plots. The count itself needs the order of the readings, not even time spacing. The second column is the load history, such as stress, strain, force, or displacement, in consistent units such as MPa, N, or mm.',
       'The methods on the tool are 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, overall range, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
       'Output options include a scatter plot, a 2D histogram, a colormap, a 3D histogram, and a CSV.',
     ],
     result:
-      'The published tool is at fatigue-fracture.com/cycle-counting. Example histories for an ankle load and a sawtooth load can be downloaded from that page. The Python counting scripts are at github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch.',
+      'The tool is published on Fatigue Fracture, and example histories for an ankle load and a sawtooth load can be downloaded from that page. The Python counting scripts are in the public GitHub repository linked below.',
     links: [
       { href: 'https://fatigue-fracture.com/cycle-counting/', label: 'Open the cycle counting tool' },
       { href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch', label: 'Open the counting scripts on GitHub' },
@@ -418,7 +418,7 @@ basic.forever(function () {
     program: {
       title: 'Python counting scripts',
       intro:
-        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles, because fatigue life depends on the size of the load swings, not only on the peak load.',
+        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles. Fatigue life depends on how large the load swings are, not only on the peak load.',
       points: [
         'The public repository includes scripts for 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
         'Hayes, level-crossing, NRL, ordered overall range, racetrack, and range pair each have an earlier file and an updated file. The files with an author line list Daniyal Siddiquie and Ali P. Gordon.',
@@ -442,8 +442,8 @@ basic.forever(function () {
     },
     coverContain: true,
     summary:
-      'I worked on the VANTA Robotics Blackbook, a handbook for students starting community FTC teams. It covers team management, funding, and how a team stays together after the first season.',
-    role: 'I worked on the Blackbook with FTC Team 31000, VANTA Robotics. The published guide is the team’s rookie handbook for community teams.',
+      'I worked on the VANTA Robotics Blackbook, a handbook for students starting community FTC teams. It covers team management, funding, and how a team can stay together after the first season.',
+    role: 'I worked on the Blackbook with FTC Team 31000, VANTA Robotics. The published guide is the team’s handbook for new community teams.',
     process: [
       'The handbook is written for students who want to form a community team and do not yet have a structure for it.',
       'It covers founding a team, leadership and subteams, engineering process, meetings, finance, mentors, sponsors, outreach, and competition awards.',
@@ -451,7 +451,7 @@ basic.forever(function () {
       'The site also includes templates for a budget, a meeting agenda, outreach tracking, sponsor email, judging prep, and risk assessment.',
     ],
     result:
-      'The handbook is published at blackbook.team31000.org. The team repository is github.com/Vanta-Robotics/blackbook, and that repository is not publicly visible.',
+      'The handbook is published at blackbook.team31000.org. The team repository for the Blackbook is private.',
     links: [{ href: 'https://blackbook.team31000.org/', label: 'Open the Blackbook' }],
     images: [],
   },
@@ -461,7 +461,7 @@ basic.forever(function () {
     meta: 'Personal software project',
     filters: ['software'],
     summary:
-      'I built a Python finder for Summer 2027 mechanical engineering internships in the United States. It reads public internship lists and employer job boards, then ranks postings against a mechanical engineering profile.',
+      'I built a Python tool that finds Summer 2027 mechanical engineering internships in the United States. It reads public internship lists and employer job boards, then ranks each posting against a mechanical engineering profile.',
     role: 'I built the search, the ranking, the results page, and the daily report.',
     process: [
       'The script reads public GitHub internship lists and public Greenhouse, Lever, Ashby, and Workday job-board APIs.',
@@ -471,7 +471,7 @@ basic.forever(function () {
       'A daily GitHub Actions run can write the report and email the List A postings.',
     ],
     result:
-      'The repository stays private because it stores the search profile, the application record, and the daily results.',
+      'The repository is private because it stores the search profile, the application record, and the daily results.',
     images: [],
   },
 ]
@@ -485,8 +485,8 @@ export const experience = [
     role: 'Avionics Hardware Engineer',
     dates: 'Sep 2026 – Present',
     points: [
-      'Designing an STM32-based rapid-test PCB in Altium Designer as an avionics onboarding project.',
-      'Training in the design, layout, and testing of multi-layer PCBs in Altium Designer for liquid rocket flight avionics.',
+      'Designing an STM32 rapid-test circuit board in Altium Designer as an avionics onboarding project.',
+      'Learning to design, lay out, and test multi-layer circuit boards in Altium Designer for liquid-rocket flight avionics.',
     ],
   },
   {
@@ -497,7 +497,7 @@ export const experience = [
     role: 'Mechanical Engineer',
     dates: 'Sep 2026 – Present',
     points: [
-      'Training in the design, analysis, and fabrication of mechanical components and assemblies for a Formula SAE electric race car using CATIA and Ansys.',
+      'Learning to design, analyze, and build mechanical parts and assemblies for a Formula SAE electric race car, using CATIA and Ansys.',
     ],
   },
   {
@@ -508,9 +508,9 @@ export const experience = [
     role: 'Student Researcher',
     dates: 'Sep 2025 – Jul 2026',
     points: [
-      'Cut structural perturbation analysis runtime by 25% by developing signal processing pipelines in Python, R, and MATLAB.',
-      'Mapped failure modes and evaluated structural reliability under thermal and stress loads by executing 100+ finite-element simulations.',
-      'Researched vibration, fatigue life, and structural performance of hypersonic components under PhD mentorship.',
+      'Cut the runtime of structural perturbation analysis by 25% by building signal-processing pipelines in Python, R, and MATLAB.',
+      'Mapped failure modes and checked structural reliability under heat and stress with more than 100 finite-element simulations.',
+      'Researched vibration, fatigue life, and structural performance of hypersonic components under Ph.D. mentorship.',
     ],
   },
   {
@@ -522,9 +522,9 @@ export const experience = [
     role: 'AI/ML Research Intern',
     dates: 'Jun 2025 – Dec 2025',
     points: [
-      'Evaluated neural network resilience across 50+ structural and data perturbation scenarios by designing Python experimental frameworks.',
-      'Investigated biologically inspired self-healing neural networks for adaptive learning and redundancy in autonomous systems.',
-      'Presented findings at the symposium and created a research poster.',
+      'Tested how neural networks hold up across more than 50 structural and data changes, using experiment frameworks I wrote in Python.',
+      'Studied biologically inspired self-healing neural networks for adaptive learning and redundancy in autonomous systems.',
+      'Presented the findings at the symposium and made a research poster.',
     ],
   },
   {
@@ -535,8 +535,8 @@ export const experience = [
     role: 'Mechanical and Electrical Engineer',
     dates: 'Aug 2022 – Present',
     points: [
-      'Collaborate with teammates to design, develop, fabricate, and integrate key robot subsystems for the game challenge and competition.',
-      'The team qualified for the FTC World Championship and earned 1st Place Control Award and 3rd Place Inspire Award at State.',
+      'Work with teammates on mechanical building, fabrication, wiring, and subsystem integration for the season’s robot.',
+      'The team qualified for the FTC World Championship and earned the 1st Place Control Award and the 3rd Place Inspire Award at State.',
     ],
   },
   {
@@ -547,8 +547,8 @@ export const experience = [
     role: 'Mechanical Outreach',
     dates: 'Aug 2023 – Present',
     points: [
-      'Design and manage the team website, mentor other teams, and create outreach content such as videos to promote STEM.',
-      'Participate in events that showcase the robot and support community interest in robotics.',
+      'Design and manage the team website, mentor other teams, and make outreach content, including videos, to promote STEM.',
+      'Take part in events that show the robot and support community interest in robotics.',
     ],
   },
   {
@@ -559,8 +559,8 @@ export const experience = [
     role: 'Build and Mechanical Team',
     dates: '2025 – 2026',
     points: [
-      'Assisted with assembly, mechanical design, and subsystem integration.',
-      'Supported testing and iterative improvements in mechanical systems.',
+      'Helped with assembly, mechanical design, and subsystem integration.',
+      'Helped test the mechanical systems and improve them between iterations.',
     ],
   },
   {
@@ -571,7 +571,7 @@ export const experience = [
     role: 'Assistant Design and CAD',
     dates: 'Aug 2022 – May 2023',
     points: [
-      'Assisted with designing and creating 3D models, using CAD software to develop and refine robot components for competition.',
+      'Helped design and model robot parts in CAD, then refined those parts for competition.',
     ],
   },
   {
@@ -583,7 +583,7 @@ export const experience = [
     dates: 'Aug 2024 – Present',
     points: [
       'Manage the nonprofit finances and oversee STEM outreach events for underserved youth, with hands-on experiments and engineering projects.',
-      'Manage the website, operations, and STEM outreach. The programs reach 400 youth in person and 10,000 online.',
+      'Manage the website and day-to-day operations. The programs reach 400 youth in person and 10,000 online.',
     ],
   },
   {
@@ -595,8 +595,8 @@ export const experience = [
     dates: 'Aug 2022 – Present',
     points: [
       'Prepare with teammates for engineering, problem-solving, and knowledge events.',
-      'Assist with planning competitions, managing finances, and organizing activities.',
-      'The team earned 1st Place at the Orlando Regional in 2024–2025.',
+      'Help plan competitions, manage finances, and organize team activities.',
+      'The team earned 1st place at the Orlando Regional in 2024–2025.',
     ],
   },
   {
@@ -739,13 +739,13 @@ export const certifications = [
     name: 'Autodesk Certified User',
     issuer: 'Certiport, A Pearson VUE Business',
     date: 'February 2025',
-    detail: 'AutoCAD and computer-aided design.',
+    detail: 'Certification in AutoCAD and computer-aided design.',
   },
   {
     name: 'Mastercard Cybersecurity Job Simulation',
     issuer: 'Forage',
     date: 'May 31, 2025',
-    detail: 'Certificate of completion for the phishing simulation and the results review.',
+    detail: 'Certificate of completion for a phishing simulation and a review of the results.',
     image: {
       src: 'images/certs/mastercard-cybersecurity.jpg',
       alt: 'Forage certificate of completion for Daniyal Siddiquie, Mastercard Cybersecurity Job Simulation',
@@ -765,7 +765,7 @@ export const memberships = [
   {
     org: 'Mu Alpha Theta Honor Society',
     role: 'Member',
-    detail: 'Math contests including FAMAT and AMC, peer tutoring, and math outreach. January 2023 to present.',
+    detail: 'Math contests including FAMAT and AMC, peer tutoring, and math outreach, from January 2023 to present.',
   },
 ]
 
@@ -869,7 +869,7 @@ export const githubRepos = [
     href: 'https://github.com/DaniSid8002/ValoAnalyzer',
     language: 'Python',
     detail:
-      'Pulls recent Valorant matches from the HenrikDev API, caches matches that will not change, and shows win rate, kill/death, map and agent splits, trends, and kill locations in a terminal or a Streamlit dashboard.',
+      'Pulls recent Valorant matches from the HenrikDev API, saves matches that will not change, and shows win rate, kill/death, map and agent splits, trends, and kill locations in a terminal or a Streamlit dashboard.',
   },
   {
     name: 'RobotTour23-24',
@@ -885,7 +885,7 @@ export const githubRepos = [
     href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch',
     language: 'Python',
     detail:
-      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a time history, counts cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
+      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a load history, counts the cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
   },
   {
     name: 'jobsearch',
@@ -899,19 +899,19 @@ export const githubRepos = [
     slug: 'tornado-detection',
     language: 'Python',
     detail:
-      'In-progress tornado detection work using hybrid CNN and LSTM models on more than 100 GB of NEXRAD Level II radar data, with a Streamlit dashboard for live telemetry. No measured accuracy yet.',
+      'Tornado detection work still in development, using hybrid CNN and LSTM models on more than 100 GB of NEXRAD Level II radar data, with a Streamlit dashboard for live telemetry. A measured accuracy is not available yet.',
   },
   {
     name: 'DetectorBuilding2024',
     slug: 'orp-sensor',
     language: 'Arduino',
     detail:
-      'Arduino detector sketches that read an analog sensor, convert the voltage to a concentration, print the result, and light an LED for the matching range.',
+      'Arduino sketches that read an analog sensor, convert the voltage to a concentration, print the result, and light an LED for the matching range.',
   },
 ]
 
 export const publication = {
   title: 'Move Like Us! The Science of Robot Muscles: For Young Robotics Enthusiasts',
-  detail: '2025. Authored, edited, and self-published.',
-  progress: 'CSR-X manuscript on biologically inspired self-healing neural networks, in progress.',
+  detail: '2025. Written, edited, and self-published.',
+  progress: 'A CSR-X manuscript on biologically inspired self-healing neural networks is still in progress.',
 }
