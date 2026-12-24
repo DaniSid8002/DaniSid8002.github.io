@@ -659,6 +659,28 @@ function ProjectPage() {
         {project.notice ? <p className="notice">{project.notice}</p> : null}
         <p className="lede">{project.summary}</p>
       </header>
+      {project.viewer ? (
+        <section className="glass project-block project-viewer reveal">
+          <h2>{project.viewer.title}</h2>
+          <p>{project.viewer.note}</p>
+          {project.viewer.src ? (
+            <iframe
+              className={`project-embed${project.viewer.tall ? ' book-embed' : ''}`}
+              title={project.viewer.frameTitle || project.viewer.title}
+              src={project.viewer.src}
+              loading="lazy"
+              allow="fullscreen"
+            />
+          ) : null}
+          {project.viewer.href ? (
+            <p className="project-links">
+              <a className="button" href={project.viewer.href} target="_blank" rel="noreferrer">
+                {project.viewer.label}
+              </a>
+            </p>
+          ) : null}
+        </section>
+      ) : null}
       {project.coverImage || project.cardImage ? (
         <img
           className={`project-cover reveal${project.coverContain ? ' contain' : ''}`}
@@ -1029,11 +1051,17 @@ function AboutPage() {
         </p>
         {publication.links?.length ? (
           <p className="project-links">
-            {publication.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                {link.label}
-              </a>
-            ))}
+            {publication.links.map((link) =>
+              link.internal ? (
+                <Link key={link.href} to={link.href}>
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                </a>
+              ),
+            )}
           </p>
         ) : null}
         <p>{publication.progress}</p>

@@ -924,6 +924,14 @@ td {
   margin-top: 0.9rem !important;
 }
 
+.project-viewer {
+  margin-top: 1.4rem;
+}
+
+.project-viewer .project-links {
+  margin-top: 1rem;
+}
+
 .project-embed {
   display: block;
   width: 100%;
@@ -932,6 +940,10 @@ td {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
+}
+
+.project-embed.book-embed {
+  height: 820px;
 }
 
 .code-sample {
@@ -1465,6 +1477,10 @@ td {
 
   .project-embed {
     height: 360px;
+  }
+
+  .project-embed.book-embed {
+    height: 640px;
   }
 
   .about-grid {

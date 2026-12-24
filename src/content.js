@@ -325,6 +325,15 @@ export const projects = [
       'A book for readers ages 10 to 18 still has to stay accurate about electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites.',
       'Writing the book also meant editing it and publishing the paperback and Kindle editions myself.',
     ],
+    viewer: {
+      title: 'Read a sample',
+      note: 'The Amazon sample of the paperback is on this page. It stops before the rest of the book.',
+      src: 'https://read.amazon.com/sample/B0FLYNCQMW?clientId=share',
+      frameTitle: 'Amazon sample of Move Like US! The Science of Robot Muscles',
+      tall: true,
+      href: 'https://read.amazon.com/sample/B0FLYNCQMW?clientId=share',
+      label: 'Open the sample on Amazon',
+    },
     summary:
       'I wrote, edited, and self-published Move Like US!, a STEM book for readers ages 10 to 18. It introduces soft robotics, artificial muscles, and smart materials. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
     problem:
@@ -477,11 +486,17 @@ basic.forever(function () {
       alt: 'Full Cycle Counting Modeling Tool page, including methods, output options, and credits',
     },
     coverContain: true,
+    viewer: {
+      title: 'Cycle counting tool',
+      note: 'The tool runs on Fatigue Fracture. Upload a load history, choose a method, and it shows the counted cycles.',
+      href: 'https://fatigue-fracture.com/cycle-counting/',
+      label: 'Open the cycle counting tool',
+    },
     summary:
-      'Dr. Ali P. Gordon led this fatigue project and contributed to the work. With Drew Takeda, I built the cycle counting tool. With Dr. Gordon, I wrote the Python counting scripts and published them with sample load histories.',
+      'Dr. Ali P. Gordon led this project. Drew Takeda and I wrote the code. Dr. Gordon helped with feedback and resources.',
     problem:
       'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
-    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon. Those scripts and the sample load histories are in a public GitHub repository.',
+    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led the project and helped with feedback and resources. Drew Takeda from the University of Central Florida and I wrote the code. The Python scripts and the sample load histories are in a public GitHub repository.',
     process: [
       'Cycle counting turns a stress or strain history into separate cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
       'A fatigue life estimate usually has four steps: record the load history, count the cycles, calculate the damage from those cycles, and add the damage together.',
@@ -501,7 +516,7 @@ basic.forever(function () {
     program: {
       title: 'Python counting scripts',
       intro:
-        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles. The same repository also holds 29 sample load histories.',
+        'Drew Takeda and I wrote these scripts. Dr. Ali P. Gordon led the project and helped with feedback and resources. Each script reads a load history and returns the counted cycles. The same repository also holds 29 sample load histories.',
       points: [
         'The public repository includes scripts for 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
         'Hayes, level-crossing, NRL, ordered overall range, racetrack, and range pair each have an earlier file and an updated file. The files with an author line list Daniyal Siddiquie and Ali P. Gordon.',
@@ -982,7 +997,7 @@ export const githubRepos = [
     href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch',
     language: 'Python',
     detail:
-      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a load history and counts the cycles with one method. The library scripts can write the ranges and means to a CSV. The repository also includes 29 sample load histories. The web tool built with Drew Takeda is on Fatigue Fracture.',
+      'Python cycle counting scripts. Dr. Ali P. Gordon led the project and helped with feedback and resources. Drew Takeda and I wrote the code. Each script reads a load history and counts the cycles with one method. The library scripts can write the ranges and means to a CSV. The repository also includes 29 sample load histories. The web tool is on Fatigue Fracture.',
   },
   {
     name: 'jobsearch',
@@ -1012,6 +1027,7 @@ export const publication = {
   detail:
     'Independently published in August 2025. Written, edited, and self-published. Available as a paperback and a Kindle edition for readers ages 10 to 18.',
   links: [
+    { href: '/projects/robot-muscles-book', label: 'Read a sample', internal: true },
     { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles/dp/B0FLYNCQMW', label: 'Paperback on Amazon' },
     { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles-ebook/dp/B0FLYM33LD', label: 'Kindle edition on Amazon' },
   ],
