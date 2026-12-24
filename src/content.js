@@ -383,7 +383,7 @@ basic.forever(function () {
   {
     slug: 'fatigue-cycle-counting',
     title: 'Cycle Counting Modeling Tool',
-    meta: 'Fatigue Fracture, with Drew Takeda, 2026',
+    meta: 'Fatigue Fracture, led by Dr. Ali P. Gordon, 2026',
     filters: ['software'],
     cardImage: {
       src: 'images/cycle-counting-tool.png',
@@ -395,10 +395,10 @@ basic.forever(function () {
     },
     coverContain: true,
     summary:
-      'I co-created a cycle counting tool with Drew Takeda. It turns a messy stress or strain history into counted cycles, then shows the result as a histogram.',
+      'Dr. Ali P. Gordon led this fatigue project. I contributed the cycle counting tool with Drew Takeda, and I wrote the Python counting scripts with Dr. Gordon.',
     problem:
       'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
-    role: 'Drew Takeda of the University of Central Florida and I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote Python cycle-counting scripts with Ali P. Gordon. Those scripts are in a public GitHub repository.',
+    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon. Those scripts are in a public GitHub repository.',
     process: [
       'Cycle counting turns a time history of stress or strain into discrete cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
       'A fatigue life estimate usually follows four steps: acquire the load history, count the cycles, calculate damage for those cycles, and sum the damage.',
@@ -418,7 +418,7 @@ basic.forever(function () {
     program: {
       title: 'Python counting scripts',
       intro:
-        'Separate from the web tool, I wrote Python cycle-counting scripts with Ali P. Gordon. Each script takes a time history and returns counted cycles. Fatigue life depends on the size of the load swings, not only on the peak load.',
+        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles, because fatigue life depends on the size of the load swings, not only on the peak load.',
       points: [
         'The public repository includes scripts for 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
         'Hayes, level-crossing, NRL, ordered overall range, racetrack, and range pair each have an earlier file and an updated file. The files with an author line list Daniyal Siddiquie and Ali P. Gordon.',
@@ -885,7 +885,7 @@ export const githubRepos = [
     href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch',
     language: 'Python',
     detail:
-      'Python cycle-counting scripts written with Ali P. Gordon. Each script reads a time history, counts cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
+      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a time history, counts cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
   },
   {
     name: 'jobsearch',
