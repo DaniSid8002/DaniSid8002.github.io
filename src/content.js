@@ -316,18 +316,30 @@ export const projects = [
   },
   {
     slug: 'robot-muscles-book',
-    title: 'Move Like Us! The Science of Robot Muscles',
-    meta: 'STEM book, 2025',
+    title: 'Move Like US! The Science of Robot Muscles',
+    meta: 'Independently published, August 2025',
     filters: [],
-    topics: ['STEM writing', 'Materials'],
+    topics: ['STEM writing', 'Soft robotics'],
     skills: ['Research', 'Writing', 'Editing', 'Self-publishing'],
     lessons: [
-      'A book for young readers still has to stay accurate about electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites.',
-      'Writing the book also meant editing it and publishing it myself.',
+      'A book for readers ages 10 to 18 still has to stay accurate about electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites.',
+      'Writing the book also meant editing it and publishing the paperback and Kindle editions myself.',
     ],
     summary:
-      'I wrote, edited, and self-published a STEM book for young robotics readers. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
-    role: 'I wrote, edited, and self-published the book.',
+      'I wrote, edited, and self-published Move Like US!, a STEM book for readers ages 10 to 18. It introduces soft robotics, artificial muscles, and smart materials. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
+    problem:
+      'The book is written for readers ages 10 to 18. It explains soft robotics, including artificial muscles, smart materials, and machines that bend, stretch, and move with the body.',
+    role: 'I wrote, edited, and independently published the book.',
+    process: [
+      'The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
+      'I wrote and edited the book, then published the paperback on August 9, 2025 and the Kindle edition on August 11, 2025.',
+    ],
+    result:
+      'Move Like US! The Science of Robot Muscles: For Young Robotics Enthusiasts is available on Amazon. The paperback is 54 pages, ISBN-13 979-8291333501. The Kindle edition is listed at 56 pages.',
+    links: [
+      { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles/dp/B0FLYNCQMW', label: 'Paperback on Amazon' },
+      { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles-ebook/dp/B0FLYM33LD', label: 'Kindle edition on Amazon' },
+    ],
     images: [],
   },
   {
@@ -466,38 +478,40 @@ basic.forever(function () {
     },
     coverContain: true,
     summary:
-      'Dr. Ali P. Gordon led this fatigue project and contributed to the work. With Drew Takeda, I built the cycle counting tool. With Dr. Gordon, I wrote the Python counting scripts.',
+      'Dr. Ali P. Gordon led this fatigue project and contributed to the work. With Drew Takeda, I built the cycle counting tool. With Dr. Gordon, I wrote the Python counting scripts and published them with sample load histories.',
     problem:
       'Most structures see irregular vibration, not a clean repeating wave. Fatigue rules such as the Palmgren-Miner rule need the number of cycles at each stress or strain amplitude before damage can be added up.',
-    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon, and those scripts are in a public GitHub repository.',
+    role: 'Dr. Ali P. Gordon, my Ph.D. professor, led this project and contributed to the cycle counting work. With Drew Takeda of the University of Central Florida, I built the Cycle Counting Modeling Tool on Fatigue Fracture. I also wrote the Python counting scripts with Dr. Gordon. Those scripts and the sample load histories are in a public GitHub repository.',
     process: [
       'Cycle counting turns a stress or strain history into separate cycles. About 15 methods exist. Rainflow, level-crossing, and peak counting are the common ones, and the same history can give different counts depending on the method.',
       'A fatigue life estimate usually has four steps: record the load history, count the cycles, calculate the damage from those cycles, and add the damage together.',
       'The tool takes a stress or strain history and a counting method, then shows the counted results as a histogram.',
       'An input file has two columns. The first column is time or a sample index. It keeps the readings in order and can be used for plots. The count itself needs the order of the readings, not even time spacing. The second column is the load history, such as stress, strain, force, or displacement, in consistent units such as MPa, N, or mm.',
-      'The methods on the tool are 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, overall range, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
+      'The methods on the tool are 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, overall ordered range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
       'Output options include a scatter plot, a 2D histogram, a colormap, a 3D histogram, and a CSV.',
     ],
     result:
-      'The tool is published on Fatigue Fracture, and example histories for an ankle load and a sawtooth load can be downloaded from that page. The Python counting scripts are in the public GitHub repository linked below.',
+      'The tool is published on Fatigue Fracture, and example histories for an ankle load and a sawtooth load can be downloaded from that page. The public GitHub repository includes the Python counting scripts and 29 sample load histories, from short ASTM and textbook cases to longer histories such as an ankle load, a bracket, and a notched tractor shaft in bending.',
     links: [
       { href: 'https://fatigue-fracture.com/cycle-counting/', label: 'Open the cycle counting tool' },
-      { href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch', label: 'Open the counting scripts on GitHub' },
+      { href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch', label: 'Open the counting scripts and sample histories on GitHub' },
       { href: 'https://fatigue-fracture.com/public-file-view/file/Ankle.csv', label: 'Example input file 1' },
       { href: 'https://fatigue-fracture.com/public-file-view/file/Sawtooth.csv', label: 'Example input file 2' },
     ],
     program: {
       title: 'Python counting scripts',
       intro:
-        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles. Fatigue life depends on how large the load swings are, not only on the peak load.',
+        'Dr. Ali P. Gordon led the cycle counting research and contributed to the methods. I wrote the Python scripts with him. Each script reads a load history and returns the counted cycles. The same repository also holds 29 sample load histories.',
       points: [
         'The public repository includes scripts for 4-point rainflow, 3-point rainflow, fatigue-meter, Hayes, level-crossing, Markov matrix, mean-crossing, NRL, ordered overall range, peak-valley, racetrack, range pair, reservoir, 3-band RMS, and simple range.',
         'Hayes, level-crossing, NRL, ordered overall range, racetrack, and range pair each have an earlier file and an updated file. The files with an author line list Daniyal Siddiquie and Ali P. Gordon.',
-        'A shared reader takes the first column as time or sample index and the second column as the signal. The count uses the order of the readings.',
+        'A shared reader ignores the header row and takes the first column as time and the second column as the signal. The count uses the order of the readings. Time can be seconds or a sample index.',
         'Most scripts drop repeated equal samples, then keep peaks and valleys as turning points. The first and last samples stay in that list.',
-        'Hayes and range pair walk those turning points on a stack and record each cycle’s range, mean, and whether it is a half cycle or a full cycle.',
-        'Level-crossing and fatigue-meter count upward crossings at each level and report a count for each level band.',
-        'Most runs can write a CSV with range, mean, count, and the start and end sample of each cycle. An optional plot marks the turning points on the signal and draws a histogram of the cycle ranges.',
+        'Hayes, NRL, racetrack, and range pair walk those turning points on a stack and record each cycle’s range, mean, and whether it is a half cycle or a full cycle.',
+        'Level-crossing and fatigue-meter count upward crossings at each level and report a count for each level band. Mean-crossing reports upward and downward crossings at the signal mean.',
+        'Simple range, peak-valley, and ordered overall range form a half cycle from each pair of neighboring turning points. Ordered overall range then sorts those half cycles by range.',
+        'The library scripts can write a CSV with range, mean, count, and the start and end sample of each cycle. Level-crossing, fatigue-meter, and mean-crossing store -1 for those sample indexes because each row is a level total. The 4-point rainflow, 3-point rainflow, Markov matrix, reservoir, and 3-band RMS scripts return the counted cycles and can plot histograms.',
+        'The 29 sample histories include ASTM figure data, textbook cases such as Banantine, Dowling, Hayes, and Lee, and longer records such as ankle, hip, bracket, suspension, transmission, helicopter blade, and hypersonic platform loads.',
       ],
     },
     images: [],
@@ -968,7 +982,7 @@ export const githubRepos = [
     href: 'https://github.com/DaniSid8002/FatigueFractureGroup_CycleCountingResearch',
     language: 'Python',
     detail:
-      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a load history, counts the cycles with one method, and can write the ranges and means to a CSV. The web tool built with Drew Takeda is on Fatigue Fracture.',
+      'Python cycle counting scripts written with Dr. Ali P. Gordon, who led the project. Each script reads a load history and counts the cycles with one method. The library scripts can write the ranges and means to a CSV. The repository also includes 29 sample load histories. The web tool built with Drew Takeda is on Fatigue Fracture.',
   },
   {
     name: 'jobsearch',
@@ -994,7 +1008,12 @@ export const githubRepos = [
 ]
 
 export const publication = {
-  title: 'Move Like Us! The Science of Robot Muscles: For Young Robotics Enthusiasts',
-  detail: '2025. Written, edited, and self-published.',
+  title: 'Move Like US! The Science of Robot Muscles: For Young Robotics Enthusiasts',
+  detail:
+    'Independently published in August 2025. Written, edited, and self-published. Available as a paperback and a Kindle edition for readers ages 10 to 18.',
+  links: [
+    { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles/dp/B0FLYNCQMW', label: 'Paperback on Amazon' },
+    { href: 'https://www.amazon.com/Move-Like-Science-Robot-Muscles-ebook/dp/B0FLYM33LD', label: 'Kindle edition on Amazon' },
+  ],
   progress: 'A CSR-X manuscript on biologically inspired self-healing neural networks is still in progress.',
 }
