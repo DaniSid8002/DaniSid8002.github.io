@@ -311,12 +311,26 @@ function ZoomImage({ image }) {
   )
 }
 
+function projectTags(project) {
+  return filters.filter((item) => item.id !== 'all' && project.filters.includes(item.id))
+}
+
 function ProjectCard({ project, index = 0 }) {
+  const tags = projectTags(project)
   return (
     <article className="card reveal" style={{ '--stagger': Math.min(index, 5) }}>
       <Link to={`/projects/${project.slug}`}>
         <div className="card-body">
           <h2>{project.title}</h2>
+          {tags.length ? (
+            <div className="card-tags">
+              {tags.map((tag) => (
+                <span key={tag.id} className="card-tag">
+                  {tag.label}
+                </span>
+              ))}
+            </div>
+          ) : null}
           <p className="meta">{project.meta}</p>
           <p>{project.summary}</p>
         </div>

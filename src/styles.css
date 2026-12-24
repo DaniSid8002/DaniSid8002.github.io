@@ -517,13 +517,45 @@ h3,
 }
 
 .card h2 {
-  margin: 0 0 0.4rem;
+  margin: 0;
   font-size: 1.05rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.card-tag,
+.current-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 167, 255, 0.55);
+  background: rgba(90, 167, 255, 0.14);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='light'] .card-tag,
+:root[data-theme='light'] .current-tag {
+  border-color: rgba(29, 111, 216, 0.45);
+  background: rgba(29, 111, 216, 0.1);
 }
 
 .card p {
   color: var(--muted);
   margin: 0.35rem 0 0;
+}
+
+.card .meta {
+  margin-top: 0.75rem;
 }
 
 .meta,
@@ -1255,20 +1287,6 @@ td {
 .edu-card h2 {
   margin: 0;
   font-size: 1.15rem;
-}
-
-.current-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(90, 167, 255, 0.55);
-  background: rgba(90, 167, 255, 0.14);
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .edu-card h3 {
