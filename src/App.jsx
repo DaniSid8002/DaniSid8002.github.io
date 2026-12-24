@@ -1027,6 +1027,15 @@ function AboutPage() {
         <p>
           {publication.title}. {publication.detail}
         </p>
+        {publication.links?.length ? (
+          <p className="project-links">
+            {publication.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </p>
+        ) : null}
         <p>{publication.progress}</p>
       </section>
       <section className="reveal">
