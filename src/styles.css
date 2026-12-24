@@ -1068,6 +1068,35 @@ td {
   text-align: left;
 }
 
+.project-tags {
+  margin: 0 0 0.9rem;
+}
+
+.topic-tag {
+  border-color: rgba(90, 167, 255, 0.28);
+  background: transparent;
+  letter-spacing: 0.06em;
+}
+
+:root[data-theme='light'] .topic-tag {
+  border-color: rgba(29, 111, 216, 0.28);
+  background: transparent;
+}
+
+.skill-chips {
+  margin-top: 0.7rem;
+}
+
+.project-block ul:not(.chip-list) {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.project-block li + li {
+  margin-top: 0.35rem;
+}
+
 .project-hero .lede {
   max-width: 46rem;
   margin-bottom: 0;

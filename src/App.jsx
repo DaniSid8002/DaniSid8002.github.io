@@ -317,16 +317,22 @@ function projectTags(project) {
 
 function ProjectCard({ project, index = 0 }) {
   const tags = projectTags(project)
+  const topics = project.topics || []
   return (
     <article className="card reveal" style={{ '--stagger': Math.min(index, 5) }}>
       <Link to={`/projects/${project.slug}`}>
         <div className="card-body">
           <h2>{project.title}</h2>
-          {tags.length ? (
+          {tags.length || topics.length ? (
             <div className="card-tags">
               {tags.map((tag) => (
                 <span key={tag.id} className="card-tag">
                   {tag.label}
+                </span>
+              ))}
+              {topics.map((topic) => (
+                <span key={topic} className="card-tag topic-tag">
+                  {topic}
                 </span>
               ))}
             </div>
@@ -636,6 +642,20 @@ function ProjectPage() {
       <header className="project-hero reveal">
         <p className="eyebrow">{project.meta}</p>
         <h1>{project.title}</h1>
+        {projectTags(project).length || project.topics?.length ? (
+          <div className="card-tags project-tags">
+            {projectTags(project).map((tag) => (
+              <span key={tag.id} className="card-tag">
+                {tag.label}
+              </span>
+            ))}
+            {(project.topics || []).map((topic) => (
+              <span key={topic} className="card-tag topic-tag">
+                {topic}
+              </span>
+            ))}
+          </div>
+        ) : null}
         {project.notice ? <p className="notice">{project.notice}</p> : null}
         <p className="lede">{project.summary}</p>
       </header>
@@ -656,6 +676,30 @@ function ProjectPage() {
               ))}
             </section>
           ))}
+        </div>
+      ) : null}
+      {project.skills?.length || project.lessons?.length ? (
+        <div className="project-sections">
+          {project.skills?.length ? (
+            <section className="glass project-block reveal">
+              <h2>Skills used</h2>
+              <ul className="chip-list skill-chips">
+                {project.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {project.lessons?.length ? (
+            <section className="glass project-block reveal">
+              <h2>Lessons learned</h2>
+              <ul>
+                {project.lessons.map((lesson) => (
+                  <li key={lesson}>{lesson}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
       ) : null}
       {project.measurements ? (

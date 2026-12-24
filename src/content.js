@@ -46,6 +46,12 @@ export const projects = [
     title: 'Scotch Yoke Mechanism',
     meta: 'ME 1670 individual project, Fall 2026',
     filters: ['cad'],
+    topics: ['Mechanisms', '3D printing'],
+    skills: ['SolidWorks', 'SLS nylon printing', 'Dial calipers', 'Engineering drawings'],
+    lessons: [
+      'A drive pin that prints undersize can leave play in the slot, so the pin size has to be checked on the printed part.',
+      'Measuring the printed parts against the CAD model showed that every checked feature stayed within 0.008 in of the drawing.',
+    ],
     cardImage: {
       src: 'images/scotch-yoke-assembled.jpg',
       alt: 'Assembled SLS nylon Scotch yoke mechanism on a wood table',
@@ -101,6 +107,12 @@ export const projects = [
     title: 'FTC Robotics',
     meta: 'Teams 22012 and 31000, 2022 to present',
     filters: ['cad', 'electronics', 'team'],
+    topics: ['Robots', 'Fabrication'],
+    skills: ['Onshape', 'Mechanical building', 'Wiring', 'Subsystem integration'],
+    lessons: [
+      'A broken hook or outtake has to be repaired before the next match.',
+      'Team awards and drivetrain numbers are team results. My own work was building, wiring, integration, and the launcher CAD.',
+    ],
     cardImage: {
       src: 'images/ftc-decode-cad.jpg',
       alt: 'Team CAD model of the Decode FTC robot',
@@ -133,6 +145,12 @@ export const projects = [
     title: 'Casio-Inspired Sunglasses',
     meta: 'ME 1670 five-person team project, Fall 2026',
     filters: ['cad', 'team'],
+    topics: ['Product design', 'GD&T'],
+    skills: ['SolidWorks drawings', 'Assembly drawings', 'Surface modeling', 'Rendering', 'GD&T'],
+    lessons: [
+      'The case, strap, and strap adjuster each needed their own dimensioned drawing.',
+      'Section and detail views make a small part easier to read than an assembly view alone.',
+    ],
     cardImage: {
       src: 'images/casio-product-views.jpg',
       alt: 'Team renders of the sunglasses from the front, an angle, and the side',
@@ -164,6 +182,12 @@ export const projects = [
     title: 'Tornado Detection AI',
     meta: '2024 to 2026, in development',
     filters: ['software'],
+    topics: ['Radar', 'CNN'],
+    skills: ['Python', 'CNN', 'LSTM', 'Streamlit', 'Data pipelines'],
+    lessons: [
+      'A CNN can read the shape of a radar image, and an LSTM can follow how that shape changes over time.',
+      'An unfinished model should not report an accuracy it has not measured.',
+    ],
     summary:
       'I am building a tornado detection system that uses hybrid CNN and LSTM models on more than 100 GB of NEXRAD Level II radar data.',
     role: 'I am building the models and a Streamlit dashboard in Python that shows live telemetry from the data pipeline.',
@@ -190,6 +214,12 @@ export const projects = [
     title: 'ORP Salt Concentration Sensor',
     meta: '2024 to 2025',
     filters: ['electronics'],
+    topics: ['Sensors', 'Calibration'],
+    skills: ['Arduino', 'Galvanic cell', 'Calibration', 'Polynomial fitting'],
+    lessons: [
+      'A straight-line conversion was not enough for this probe, so the later readout uses a fourth-order fit.',
+      'The fit is valid only inside the calibrated voltage range of 0.166 to 0.240 V.',
+    ],
     cardImage: {
       src: 'images/orp-probe-circuit.jpg',
       alt: 'ORP probe, Arduino, breadboard, and calibration cups on a table',
@@ -227,6 +257,12 @@ export const projects = [
     title: 'Force and Mass Sensing Device',
     meta: 'Science Olympiad Detector Building, 2023 to 2024',
     filters: ['electronics'],
+    topics: ['Sensors', 'Mass sensing'],
+    skills: ['Force-sensitive resistor', 'Voltage divider', 'Arduino', 'Threshold LEDs'],
+    lessons: [
+      'A force-sensitive resistor needs a voltage divider before the Arduino can read the force as a voltage.',
+      'Threshold LEDs show the mass range without reading the serial monitor.',
+    ],
     cardImage: {
       src: 'images/force-sensor-setup.jpg',
       alt: 'Force-sensitive resistor, breadboard, and Arduino wired together',
@@ -248,6 +284,12 @@ export const projects = [
     title: 'Stock Price Prediction',
     meta: 'Independent project',
     filters: ['software'],
+    topics: ['Prediction models', 'LSTM'],
+    skills: ['TensorFlow', 'LSTM', 'Sentiment analysis', 'Node.js', 'React.js'],
+    lessons: [
+      'The prediction model and the page that shows its results are separate parts of the same project.',
+      'Sentiment analysis is part of the prediction, alongside the LSTM model.',
+    ],
     summary:
       'I built a TensorFlow LSTM model that predicts stock prices and uses sentiment analysis. Node.js APIs and a React.js page show the results.',
     role: 'I built the model, the data APIs, and the charts.',
@@ -263,6 +305,11 @@ export const projects = [
     title: 'Breast Tumor Classification',
     meta: 'Independent project',
     filters: ['software'],
+    topics: ['Classification', 'Deep learning'],
+    skills: ['Deep learning', 'Classification models'],
+    lessons: [
+      'This project is the classification model itself. The page records the model I built, and it does not list a measured score.',
+    ],
     summary: 'I built a deep learning model that classifies breast tumors.',
     role: 'I built the classification model.',
     images: [],
@@ -272,6 +319,12 @@ export const projects = [
     title: 'Move Like Us! The Science of Robot Muscles',
     meta: 'STEM book, 2025',
     filters: [],
+    topics: ['STEM writing', 'Materials'],
+    skills: ['Research', 'Writing', 'Editing', 'Self-publishing'],
+    lessons: [
+      'A book for young readers still has to stay accurate about electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites.',
+      'Writing the book also meant editing it and publishing it myself.',
+    ],
     summary:
       'I wrote, edited, and self-published a STEM book for young robotics readers. The research covered electroactive polymers, ferroelectric crystals, and ionic polymer-metal composites, using materials studies from Penn State.',
     role: 'I wrote, edited, and self-published the book.',
@@ -282,6 +335,12 @@ export const projects = [
     title: 'Valorant Performance Analyzer',
     meta: 'Personal software project',
     filters: ['software'],
+    topics: ['APIs', 'Dashboards'],
+    skills: ['Python', 'HenrikDev API', 'Local cache', 'Streamlit'],
+    lessons: [
+      'Past matches do not change, so caching them avoids downloading the same history again.',
+      'A terminal view and a dashboard can show the same match data in two ways.',
+    ],
     summary:
       'I built a Python tool that pulls recent Valorant matches from the HenrikDev API, caches them, and shows the results in a terminal or a Streamlit dashboard.',
     role: 'I built the API client, local cache, command-line tables, and Streamlit dashboard.',
@@ -318,6 +377,12 @@ Date        Map          Agent      K/D/A      Result
     title: 'Science Olympiad Robot Tour',
     meta: 'Science Olympiad, 2023 to 2024',
     filters: ['electronics', 'software'],
+    topics: ['Robots', 'Micro:bit'],
+    skills: ['MakeCode', 'micro:bit', 'Motor control', 'Timed sequences'],
+    lessons: [
+      'A timed sequence can drive, stop, and turn without a sensor on the field.',
+      'The number on the LED display shows which step is running while the motors move.',
+    ],
     summary:
       'I built a MakeCode micro:bit program for Science Olympiad Robot Tour. The robot drives, stops, and turns on a timer, and the LED display shows which part of the run is active.',
     role: 'I wrote the Robot Tour program in MakeCode. The same project can be imported as a micro:bit extension.',
@@ -385,6 +450,12 @@ basic.forever(function () {
     title: 'Cycle Counting Modeling Tool',
     meta: 'Fatigue Fracture, led by Dr. Ali P. Gordon, 2026',
     filters: ['software'],
+    topics: ['Fatigue analysis', 'Cycle counting'],
+    skills: ['Python', 'Cycle counting', 'Rainflow', 'Data plots', 'CSV output'],
+    lessons: [
+      'The same load history can give different cycle counts depending on the counting method.',
+      'Fatigue life depends on how large the load swings are, not only on the peak load.',
+    ],
     cardImage: {
       src: 'images/cycle-counting-tool.png',
       alt: 'Cycle Counting Modeling Tool page on Fatigue Fracture',
@@ -436,6 +507,12 @@ basic.forever(function () {
     title: 'VANTA Robotics Blackbook',
     meta: 'FTC Team 31000, 2025 to 2026',
     filters: ['team'],
+    topics: ['Team handbook', 'Outreach'],
+    skills: ['Technical writing', 'Team process', 'Outreach'],
+    lessons: [
+      'A community team needs a plan for leadership, funding, and documentation after the first season.',
+      'Templates for a budget, a meeting agenda, and a sponsor email make that plan easier to use.',
+    ],
     cardImage: {
       src: 'images/blackbook-home.png',
       alt: 'VANTA Robotics Blackbook handbook homepage',
@@ -460,6 +537,12 @@ basic.forever(function () {
     title: 'Internship Finder',
     meta: 'Personal software project',
     filters: ['software'],
+    topics: ['Job search', 'Ranking'],
+    skills: ['Python', 'Job-board APIs', 'Ranking', 'GitHub Actions'],
+    lessons: [
+      'A near match is useful when the report records why it missed the main list.',
+      'Closed postings, dead links, and duplicates have to be removed before the ranking is useful.',
+    ],
     summary:
       'I built a Python tool that finds Summer 2027 mechanical engineering internships in the United States. It reads public internship lists and employer job boards, then ranks each posting against a mechanical engineering profile.',
     role: 'I built the search, the ranking, the results page, and the daily report.',
