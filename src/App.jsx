@@ -311,22 +311,10 @@ function ZoomImage({ image }) {
   )
 }
 
-function projectKind(project) {
-  const match = filters.find((item) => project.filters.includes(item.id))
-  return match ? match.label : 'Project'
-}
-
 function ProjectCard({ project, index = 0 }) {
   return (
     <article className="card reveal" style={{ '--stagger': Math.min(index, 5) }}>
       <Link to={`/projects/${project.slug}`}>
-        {project.cardImage ? (
-          <img src={asset(project.cardImage.src)} alt={project.cardImage.alt} />
-        ) : (
-          <div className="card-fallback" aria-hidden="true">
-            <span>{projectKind(project)}</span>
-          </div>
-        )}
         <div className="card-body">
           <h2>{project.title}</h2>
           <p className="meta">{project.meta}</p>
