@@ -47,28 +47,31 @@ export const projects = [
     meta: 'ME 1670 individual project, Fall 2026',
     filters: ['cad'],
     topics: ['Mechanisms', '3D printing'],
-    skills: ['SolidWorks', 'SLS nylon printing', 'Dial calipers', 'Engineering drawings'],
+    skills: ['SolidWorks', 'SLS nylon printing', 'Dial calipers', 'Engineering drawings', 'Mechanism design'],
     lessons: [
-      'A drive pin that prints undersize can leave play in the slot, so the pin size has to be checked on the printed part.',
-      'Measuring the printed parts against the CAD model showed that every checked feature stayed within 0.008 in of the drawing.',
+      'A drive pin that prints 0.008 in undersize can leave play in the slot, so the printed pin has to be measured before the fit is accepted.',
+      'Most of the checked widths, holes, and diameters printed slightly under the drawing, while the yoke and disk thicknesses printed slightly over.',
     ],
     cardImage: {
       src: 'images/scotch-yoke-assembled.jpg',
       alt: 'Assembled SLS nylon Scotch yoke mechanism on a wood table',
     },
     summary:
-      'I designed a three-part Scotch yoke in SolidWorks, printed it in SLS nylon, and checked the printed parts against the CAD model with dial calipers.',
-    problem: 'The mechanism has to turn continuous rotation into back-and-forth linear motion with only a few parts.',
-    role: 'This was my individual project. I sketched the concepts, modeled the three parts in SolidWorks, set the design rules for SLS nylon, printed the parts, and measured them.',
+      'I designed a Scotch yoke in SolidWorks, printed it in SLS nylon, and measured the printed parts with dial calipers. The mechanism turns continuous rotation into straight-line motion.',
+    problem:
+      'The project asked for a working device with moving parts that converts continuous rotation into back-and-forth linear motion. A Scotch yoke does that with a crank, a pin, and a slotted yoke. The same motion is used in valve actuators, high-pressure pumps, and some internal combustion engines.',
+    role: 'This was my individual ME 1670 project. I chose the mechanism, sketched the concepts, modeled the parts in SolidWorks, set the SLS nylon design rules, made the drawings, printed the parts, and measured them.',
     process: [
-      'I started with three concept sketches, then mapped each function to a part. The crank wheel takes rotary input, an off-center pin drives the slot, and two upright brackets limit the yoke to one direction of travel.',
-      'I modeled the crank wheel, slot yoke, and base plate in SolidWorks. The SLS rules I used were 0.3 mm radial pivot clearance, 0.5 mm track clearance per side, 3 mm walls, 3.25 mm minimum holes and pockets, and 1.5 mm minimum features.',
-      'I made dimensioned drawings of the base plate, crank wheel, and slot yoke, plus an assembly drawing. The drawing dimensions are in inches.',
+      'I based the mechanism on Movement 93 in Henry T. Brown’s 507 Mechanical Movements. In that mechanism, a crank pin works in the slot of a yoke, so the yoke travels in a straight line while the crank turns. I drew three concept sketches, then a final sketch that labels the crank wheel, the 3 mm dowel drive pin, the slotted yoke, the guide track, the dowel axle, the base plate, and the M3 mounting holes.',
+      'I mapped each function to a part before modeling. The crank wheel takes the rotary input and carries torque to the pin. A dowel axle supports the wheel. The drive pin sits 0.30 in off center, pushes on the transverse slot, and turns that force into yoke travel. The yoke arms ride in the base guide track, and two upright brackets keep the yoke on one line. Four M3 holes fasten the base.',
+      'SLS nylon set the clearances. Pivot holes have 0.3 mm radial clearance so the parts can turn and do not fuse during printing or assembly. The track has 0.5 mm clearance on each side of the yoke. Walls are 3.0 mm. M3 holes and internal pockets are at least 3.25 mm so leftover powder can be cleared. Smaller features stay at least 1.5 mm thick so they survive printing and assembly.',
+      'I modeled the crank wheel, slot yoke, and base plate in SolidWorks. The crank wheel is 1.18 in across and 0.12 in thick, with a 0.20 in drive pin. The slot yoke is 2.76 in tall, 2.20 in from arm to arm, and 0.20 in thick. The base plate is 2.56 in wide and 2.95 in long, with 0.13 in mounting holes and a 0.39 in slot. I made a dimensioned drawing of each part and an assembly drawing, with the dimensions in inches.',
+      'The parts were printed in SLS nylon. I measured 11 features with dial calipers and compared each one with the CAD size. The table below lists the drawing size, the measured size, and the difference.',
     ],
     result:
-      'All 11 features I measured with dial calipers were within 0.008 in of the CAD nominal.',
+      'Every checked feature stayed within 0.008 in of the drawing. Most of the widths, lengths, holes, and diameters printed slightly under the CAD model. The yoke thickness measured 0.201 in against 0.20 in, and the disk thickness measured 0.1205 in against 0.12 in. The printed parts assembled into a working mechanism. The drive pin was the fit that showed up in use: it measured 0.192 in against 0.20 in, and that undersize left friction and side play in the slot.',
     change:
-      'The drive pin printed 0.008 in undersize, which left play in the slot. On the next version I would increase the pin diameter to at least 0.210 in and tighten the pivots.',
+      'I would increase the drive pin from 0.20 in to at least 0.210 in so the slot has a better sliding fit. I would also replace the printed pivot points with M4 socket head screws, so the joints wear less and turn more smoothly.',
     measurements: [
       ['Base width', '2.56', '2.552', '-0.008'],
       ['Base length', '2.95', '2.947', '-0.003'],
@@ -148,9 +151,9 @@ export const projects = [
     topics: ['Product design', 'Drawings', 'Surface modeling'],
     skills: ['SolidWorks drawings', 'Assembly drawings', 'Surface modeling', 'Knurling', 'SolidWorks Visualize', 'GD&T'],
     lessons: [
-      'The open and folded assemblies both belong on the drawing set, because storage is part of how the sunglasses are used.',
-      'The case drawings need the wall thickness and the hinge tab called out, since those features decide how the top and bottom close.',
-      'A knurl helps the grip only when it follows the curved lid and stays flush with the shell.',
+      'The folded position belongs on the assembly drawing, because the sunglasses have to store with the arms closed.',
+      'The case top and bottom close cleanly when the wall thickness and the hinge tab are both dimensioned.',
+      'The knurl has to follow the curved lid and sit flush with the shell so it stays usable as a grip.',
     ],
     cardImage: {
       src: 'images/casio-product-views.jpg',
@@ -164,18 +167,18 @@ export const projects = [
     notice:
       'Student concept for ME 1670. Not affiliated with Casio.',
     summary:
-      'I drew the sunglasses assembly, the case, the strap, and the strap adjuster, and I modeled a knurled grip on the case lid. Our five-person ME 1670 team designed the prototype as a Casio F91W accessory, with a target price under $50.',
+      'I drew the sunglasses assembly, the case, the strap, and the strap adjuster, and I modeled a knurled grip on the case lid. Our five-person ME 1670 team designed the pair as a Casio F91W accessory, with a target price under $50.',
     problem:
-      'The brief asked for sunglasses a working adult could wear every day and buy for under $50. The pair needed to be durable, comfortable for all-day wear, and provide UV protection. It also needed to read as a Casio product: simple, low-profile, and close to the F91W materials, including polyurethane and stainless steel.',
+      'The brief asked for sunglasses a working adult could wear every day and buy for under $50. The pair had to be durable, comfortable for all-day wear, and provide UV protection. It also had to read as a Casio product: simple, low-profile, and close to the F91W materials, including polyurethane and stainless steel.',
     role: 'I made the open and folded assembly drawings, the exploded assembly, and the exploded views of both cases. I also drew the case top, case bottom, strap, and strap adjuster, and I designed and rendered the knurled grip on the case lid.',
     process: [
-      'I documented how the sunglasses fit together. One assembly drawing shows the default open position, and a second shows the arms folded for storage. The exploded assembly lists the frame, bridge, end pieces, hinges, temples, nose pads, arms, and two Phillips head screws, so each part can be traced back to the model.',
-      'I dimensioned the rectangular case as a low-profile shell. The top and the bottom are each 12.01 in long, 3.62 in wide, and 1.97 in tall, with 0.20 in walls. The top has a 1.97 in notch, and the bottom has a matching 1.97 in hinge tab with an R.20 radius, shown in section A-A. The presentation describes this case as injection-molded resin with filleted corners. I also made the exploded view of Case 2, a two-piece oval case with a bottom and a top.',
-      'The strap follows the U-shaped profile of the Casio F-line band. It is 6.89 in wide and 4.80 in deep, with 6.09 in between the end features and a 0.59 in height. Section E-E shows the rounded cross sections, and Details J and D dimension the end connectors. The strap and the adjuster are molded polyurethane, matching the F91W band. The adjuster is 1.02 in by 0.71 in and 0.14 in thick, with two slots and R.04 fillets so the strap can be tightened and slide without snagging.',
-      'For the case lid, I modeled a partial knurl on the curved top. I used a 3D curve, sweeps, surface offsets, and a boundary surface, and I kept the offset border flush with the outer shell. I rendered the grip in SolidWorks Visualize. The knurl gives a finger hold for opening and carrying the case, including when the case is in a bag or a pocket, and it stays close to the dark, simple finish of the F91W.',
-      'The team styled the sunglasses after the F91W. The watch case is 38.2 by 35.2 by 8.5 mm, the case and band are polyurethane, and the caseback is stainless steel. Those cues carried into a black frame with clipped corners. The arms fold at the hinge through 42 degrees and then 90 degrees, the nose pads are rounded, and the temple tips curve behind the ears. Teammates developed the frame, hinges, temples, display stand, and the rest of the case concepts. My assembly drawings show those parts in the open and folded positions.',
+      'I made the assembly drawings that show how the sunglasses are used. One drawing shows the arms open, and one shows the arms folded for storage. The exploded assembly separates the frame, bridge, end pieces, hinges, temples, nose pads, arms, and the two Phillips head screws.',
+      'The rectangular case is a low-profile shell. The top and the bottom are each 12.01 in long, 3.62 in wide, and 1.97 in tall, with 0.20 in walls. A 1.97 in notch in the top matches a 1.97 in hinge tab on the bottom, and section A-A shows the R.20 radius on that tab. The case is injection-molded resin with filleted corners. Case 2 is a two-piece oval case, and I drew its exploded view as a bottom and a top.',
+      'The strap uses the U-shaped profile of the Casio F-line band. It is 6.89 in wide and 4.80 in deep, with 6.09 in between the end features and a 0.59 in height. Section E-E shows the rounded cross sections, and the end connectors are dimensioned at both ends. The strap and adjuster are molded polyurethane, matching the F91W band. The adjuster is 1.02 in by 0.71 in and 0.14 in thick, with two slots and R.04 fillets so the strap can be tightened.',
+      'On the case lid I modeled a partial knurl that follows the curved top. The form uses a 3D curve, sweeps, surface offsets, and a boundary surface, and the border sits flush with the shell. I rendered the grip in SolidWorks Visualize. The knurl gives a finger hold for opening and carrying the case, including when the case is in a bag or a pocket.',
+      'The team used the F91W as the reference. The watch case is 38.2 by 35.2 by 8.5 mm, with a polyurethane case and band and a stainless steel caseback. The sunglasses carry that over with a black frame and clipped corners. The arms fold through 42 degrees and 90 degrees, the nose pads are rounded, and the temple tips curve behind the ears. Teammates developed the frame, hinges, temples, display stand, and the other case parts. My assembly drawings show those parts open and folded.',
     ],
-    result: 'The drawing set covers the open and folded assemblies, the exploded assembly, the case, strap, and adjuster, and exploded views of both cases. SolidWorks Visualize renders show the knurled lid grip. The sunglasses remain a student concept for ME 1670.',
+    result: 'The set includes the open and folded assemblies, the exploded assembly, the case, strap, and adjuster drawings, and exploded views of both cases. The knurled lid grip is shown in the SolidWorks Visualize renders.',
     images: [
       { src: 'images/casio-product-views.jpg', alt: 'Team render showing front, angled, and side views of the sunglasses', caption: 'Product views (team render)' },
       { src: 'images/casio-mannequin.jpg', alt: 'Team render of the sunglasses on a mannequin', caption: 'On mannequin (team render)' },
