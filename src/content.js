@@ -47,7 +47,7 @@ export const projects = [
     meta: 'ME 1670 individual project, Fall 2026',
     filters: ['cad'],
     topics: ['Mechanisms', '3D printing'],
-    skills: ['SolidWorks', 'SLS nylon printing', 'Dial calipers', 'Engineering drawings', 'Mechanism design'],
+    skills: ['SolidWorks', 'SLS nylon printing', 'Rapid prototyping', 'Dial calipers', 'Engineering drawings', 'Mechanism design'],
     lessons: [
       'A drive pin that prints 0.008 in undersize can leave play in the slot, so the printed pin has to be measured before the fit is accepted.',
       'Most of the checked widths, holes, and diameters printed slightly under the drawing, while the yoke and disk thicknesses printed slightly over.',
@@ -111,7 +111,7 @@ export const projects = [
     meta: 'Teams 22012 and 31000, 2022 to present',
     filters: ['cad', 'electronics', 'team'],
     topics: ['Robots', 'Fabrication'],
-    skills: ['Onshape', 'Mechanical building', 'Wiring', 'Subsystem integration'],
+    skills: ['Onshape', 'Fusion 360', '3D printing', 'Rapid prototyping', 'Mechanical building', 'Wiring', 'Subsystem integration'],
     lessons: [
       'A broken hook or outtake has to be repaired before the next match.',
       'Team awards and drivetrain numbers are team results. My own work was building, wiring, integration, and the launcher CAD.',
@@ -149,7 +149,7 @@ export const projects = [
     meta: 'ME 1670 five-person team project, Fall 2026',
     filters: ['cad', 'team'],
     topics: ['Product design', 'Drawings', 'Surface modeling'],
-    skills: ['SolidWorks drawings', 'Assembly drawings', 'Surface modeling', 'Knurling', 'SolidWorks Visualize', 'GD&T'],
+    skills: ['SolidWorks drawings', 'Assembly drawings', 'Engineering drawings', 'Surface modeling', 'Knurling', 'SolidWorks Visualize', 'GD&T'],
     lessons: [
       'The folded position belongs on the assembly drawing, because the sunglasses have to store with the arms closed.',
       'The case top and bottom close cleanly when the wall thickness and the hinge tab are both dimensioned.',
@@ -905,15 +905,15 @@ export const memberships = [
 export const skills = [
   {
     group: 'CAD and simulation',
-    items: ['SolidWorks', 'CATIA', 'Fusion 360', 'AutoCAD', 'Onshape', 'Ansys', 'SolidWorks Simulation', 'FEA', 'GD&T', 'Surface modeling'],
+    items: ['SolidWorks', 'CATIA', 'Fusion 360', 'AutoCAD', 'Onshape', 'Ansys', 'SolidWorks Simulation', 'FEA', 'GD&T', 'Engineering drawings', 'Surface modeling'],
   },
   {
     group: 'Electronics and prototyping',
-    items: ['Altium Designer', 'PCB layout', 'STM32', 'Arduino', '3D printing (SLS)'],
+    items: ['Altium Designer', 'PCB layout', 'STM32', 'Arduino', 'Rapid prototyping', '3D printing (SLS)'],
   },
   {
     group: 'Programming',
-    items: ['Python', 'C++', 'C', 'MATLAB', 'Java', 'R', 'JavaScript', 'HTML'],
+    items: ['Python', 'C++', 'C', 'MATLAB', 'Simulink', 'Java', 'R', 'JavaScript', 'SQL', 'HTML'],
   },
   {
     group: 'ML and data',
@@ -921,7 +921,7 @@ export const skills = [
   },
   {
     group: 'Frameworks and tools',
-    items: ['React.js', 'Node.js', 'Streamlit', 'Git', 'Plotly'],
+    items: ['React.js', 'Node.js', 'Streamlit', 'Git', 'Excel', 'PowerPoint', 'Claude Code', 'Codex', 'Cursor', 'Plotly'],
   },
 ]
 
