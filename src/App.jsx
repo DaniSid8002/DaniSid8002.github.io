@@ -626,13 +626,15 @@ function ProjectPage() {
     )
   }
 
-  const sections = [
-    project.problem ? { title: 'Problem', body: [project.problem] } : null,
-    project.role ? { title: 'My role', body: [project.role] } : null,
-    project.process ? { title: 'Process', body: project.process } : null,
-    project.result ? { title: 'Result', body: [project.result] } : null,
-    project.change ? { title: 'What I would change', body: [project.change] } : null,
-  ].filter(Boolean)
+  const sections = project.cards?.length
+    ? project.cards
+    : [
+        project.problem ? { title: 'Problem', body: [project.problem] } : null,
+        project.role ? { title: 'My role', body: [project.role] } : null,
+        project.process ? { title: 'Process', body: project.process } : null,
+        project.result ? { title: 'Result', body: [project.result] } : null,
+        project.change ? { title: 'What I would change', body: [project.change] } : null,
+      ].filter(Boolean)
 
   return (
     <article className="project">
