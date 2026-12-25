@@ -1137,9 +1137,13 @@ td {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.4rem;
+  align-items: stretch;
 }
 
 .project-block {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 1.3rem 1.35rem 1.4rem;
   border-radius: 12px;
 }
